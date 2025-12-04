@@ -1,7 +1,7 @@
 <header class="header">
   <div class="header-content">
     <div class="logo" routerLink="/">
-      <span class="logo-text">GabiFit</span>
+      <span class="logo-text">GabisFit</span>
     </div>
 
     <nav class="nav">
@@ -12,7 +12,21 @@
     </nav>
 
     <button class="btn-login" routerLink="/login">Entrar</button>
+
+    <!-- HAMBURGER MOBILE -->
+    <button class="menu-toggle" (click)="toggleMenu()">
+      {{ menuOpen ? '✕' : '☰' }}
+    </button>
   </div>
+
+  <!-- MENU MOBILE -->
+  <nav class="mobile-menu" [class.open]="menuOpen">
+    <a routerLink="/" (click)="closeMenu()">Início</a>
+    <a routerLink="/videos" (click)="closeMenu()">Vídeos</a>
+    <a routerLink="/contato" (click)="closeMenu()" class="active">Contato</a>
+    <a routerLink="/outros" (click)="closeMenu()">Outros</a>
+    <a routerLink="/login" (click)="closeMenu()" class="mobile-login">Entrar</a>
+  </nav>
 </header>
 
 <section class="contato-section">
@@ -119,7 +133,7 @@
             </div>
             <div class="info-text">
               <h3>E-mail</h3>
-              <a href="mailto:contato@ritbox.com.br">contato&#64;ritbox.com.br</a>
+              <a href="mailto:gabriela_kanitz@hotmail.com">contato&#64;gabisfit.com.br</a>
               <p>Resposta em até 24h</p>
             </div>
           </div>
@@ -196,7 +210,7 @@
     </div>
 
     <div class="footer-bottom">
-      <p>&copy; 2025 RitBox. Todos os direitos reservados.</p>
+      <p>&copy; 2025 DataAccent. Todos os direitos reservados.</p>
     </div>
   </div>
 </footer>

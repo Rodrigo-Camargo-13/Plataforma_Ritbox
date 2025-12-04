@@ -2,8 +2,6 @@
   display: flex;
   min-height: 100vh;
   background: #0A0A0A;
-  color: #fff;
-  font-family: 'Poppins', sans-serif;
 }
 
 .sidebar {
@@ -14,6 +12,8 @@
   flex-direction: column;
   position: fixed;
   height: 100vh;
+  left: 0;
+  top: 0;
 }
 
 .sidebar-header {
@@ -21,63 +21,53 @@
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   display: flex;
   align-items: center;
-  gap: 0.8rem;
+  gap: 0.75rem;
 }
 
 .logo {
   font-size: 1.5rem;
   font-weight: 900;
   color: #fff;
-  
-  span {
-    background: linear-gradient(135deg, #FF3CAC, #34E0B4);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
+  span { color: #FF3CAC; }
 }
 
 .admin-label {
   background: linear-gradient(135deg, #FF3CAC, #784BA0);
   color: #fff;
-  padding: 0.2rem 0.6rem;
-  border-radius: 12px;
-  font-size: 0.6rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.65rem;
   font-weight: 700;
   letter-spacing: 1px;
 }
 
 .sidebar-nav {
-  padding: 1rem 0;
   flex: 1;
+  padding: 1rem 0;
 }
 
 .nav-item {
   display: flex;
   align-items: center;
-  gap: 0.8rem;
-  padding: 0.9rem 1.5rem;
+  gap: 0.75rem;
+  padding: 0.875rem 1.5rem;
   color: #A0A0A0;
   text-decoration: none;
-  font-weight: 500;
-  font-size: 0.9rem;
   transition: all 0.3s;
   border-left: 3px solid transparent;
 
   &:hover {
-    background: rgba(255, 255, 255, 0.05);
     color: #fff;
+    background: rgba(255, 255, 255, 0.05);
   }
 
   &.active {
-    background: rgba(255, 60, 172, 0.1);
     color: #FF3CAC;
+    background: rgba(255, 60, 172, 0.1);
     border-left-color: #FF3CAC;
   }
 
-  svg {
-    flex-shrink: 0;
-  }
+  svg { flex-shrink: 0; }
 }
 
 .sidebar-footer {
@@ -88,20 +78,21 @@
 .admin-info {
   display: flex;
   align-items: center;
-  gap: 0.8rem;
+  gap: 0.75rem;
   margin-bottom: 1rem;
 }
 
 .admin-avatar {
   width: 40px;
   height: 40px;
-  background: linear-gradient(135deg, #FF3CAC, #34E0B4);
   border-radius: 50%;
+  background: linear-gradient(135deg, #FF3CAC, #784BA0);
   display: flex;
   align-items: center;
   justify-content: center;
+  color: #fff;
   font-weight: 700;
-  font-size: 0.9rem;
+  font-size: 0.875rem;
 }
 
 .admin-details {
@@ -110,35 +101,34 @@
 }
 
 .admin-name {
-  font-weight: 600;
-  font-size: 0.85rem;
   color: #fff;
+  font-weight: 600;
+  font-size: 0.875rem;
 }
 
 .admin-email {
-  font-size: 0.7rem;
-  color: #A0A0A0;
+  color: #606060;
+  font-size: 0.75rem;
 }
 
 .btn-logout {
+  width: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  width: 100%;
-  padding: 0.7rem;
+  padding: 0.75rem;
   background: rgba(255, 99, 71, 0.1);
   border: 1px solid rgba(255, 99, 71, 0.3);
-  border-radius: 10px;
+  border-radius: 8px;
   color: #FF6347;
+  font-size: 0.875rem;
   font-weight: 600;
-  font-size: 0.85rem;
   cursor: pointer;
   transition: all 0.3s;
 
   &:hover {
     background: rgba(255, 99, 71, 0.2);
-    border-color: #FF6347;
   }
 }
 
@@ -155,9 +145,10 @@
   margin-bottom: 2rem;
 
   h1 {
-    font-size: 1.8rem;
+    font-size: 1.75rem;
     font-weight: 900;
-    margin-bottom: 0.3rem;
+    color: #fff;
+    margin-bottom: 0.25rem;
   }
 
   p {
@@ -170,16 +161,14 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  background: linear-gradient(135deg, #FF3CAC, #34E0B4);
-  color: #000;
-  padding: 0.8rem 1.5rem;
-  border-radius: 12px;
-  font-weight: 700;
-  font-size: 0.9rem;
+  padding: 0.75rem 1.25rem;
+  background: linear-gradient(135deg, #FF3CAC, #784BA0);
+  border: none;
+  border-radius: 10px;
+  color: #fff;
+  font-weight: 600;
   text-decoration: none;
   transition: all 0.3s;
-  border: none;
-  cursor: pointer;
 
   &:hover {
     transform: translateY(-2px);
@@ -195,18 +184,21 @@
 }
 
 .stat-card {
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 16px;
-  padding: 1.5rem;
+  padding: 1.25rem;
   display: flex;
   align-items: center;
   gap: 1rem;
-  transition: all 0.3s;
 
-  &:hover {
-    background: rgba(255, 255, 255, 0.08);
-    transform: translateY(-3px);
+  &.clickable {
+    cursor: pointer;
+    transition: all 0.3s;
+    &:hover {
+      background: rgba(255, 255, 255, 0.05);
+      transform: translateY(-2px);
+    }
   }
 }
 
@@ -219,22 +211,19 @@
   justify-content: center;
 
   &.green {
-    background: rgba(52, 224, 180, 0.2);
+    background: rgba(52, 224, 180, 0.15);
     color: #34E0B4;
   }
-
   &.pink {
-    background: rgba(255, 60, 172, 0.2);
+    background: rgba(255, 60, 172, 0.15);
     color: #FF3CAC;
   }
-
   &.orange {
-    background: rgba(255, 159, 64, 0.2);
+    background: rgba(255, 159, 64, 0.15);
     color: #FF9F40;
   }
-
   &.blue {
-    background: rgba(37, 117, 252, 0.2);
+    background: rgba(37, 117, 252, 0.15);
     color: #2575FC;
   }
 }
@@ -245,14 +234,14 @@
 }
 
 .stat-value {
-  font-size: 1.8rem;
+  font-size: 1.75rem;
   font-weight: 900;
   color: #fff;
 }
 
 .stat-label {
-  font-size: 0.8rem;
   color: #A0A0A0;
+  font-size: 0.8rem;
 }
 
 .recent-section {
@@ -269,21 +258,18 @@
   margin-bottom: 1.5rem;
 
   h2 {
-    font-size: 1.2rem;
+    font-size: 1.1rem;
     font-weight: 700;
+    color: #fff;
   }
 }
 
 .view-all {
-  color: #34E0B4;
+  color: #FF3CAC;
   text-decoration: none;
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   font-weight: 600;
-  transition: color 0.3s;
-
-  &:hover {
-    color: #FF3CAC;
-  }
+  &:hover { text-decoration: underline; }
 }
 
 .aulas-table {
@@ -294,15 +280,18 @@
   display: grid;
   grid-template-columns: 2fr 1fr 1fr 1fr 100px;
   gap: 1rem;
-  padding: 0.8rem 1rem;
-  background: rgba(255, 255, 255, 0.05);
-  border-radius: 10px;
-  margin-bottom: 0.8rem;
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: #A0A0A0;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
+  padding: 0.75rem 1rem;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 8px;
+  margin-bottom: 0.5rem;
+
+  span {
+    color: #606060;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
 }
 
 .table-row {
@@ -312,87 +301,82 @@
   padding: 1rem;
   align-items: center;
   border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-  transition: background 0.3s;
 
-  &:hover {
-    background: rgba(255, 255, 255, 0.03);
-  }
-
-  &:last-child {
-    border-bottom: none;
-  }
+  &:last-child { border-bottom: none; }
+  &:hover { background: rgba(255, 255, 255, 0.02); }
 }
 
 .aula-info {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 0.75rem;
 
   img {
     width: 60px;
     height: 40px;
     object-fit: cover;
-    border-radius: 8px;
+    border-radius: 6px;
+    background: #1A1A1A;
   }
 
-  .aula-titulo {
-    display: block;
-    font-weight: 600;
-    font-size: 0.9rem;
-    color: #fff;
-    margin-bottom: 0.2rem;
+  div {
+    display: flex;
+    flex-direction: column;
   }
+}
 
-  .aula-duracao {
-    font-size: 0.75rem;
-    color: #A0A0A0;
-  }
+.aula-titulo {
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.aula-duracao {
+  color: #606060;
+  font-size: 0.75rem;
 }
 
 .nivel-badge {
   display: inline-block;
-  padding: 0.3rem 0.8rem;
+  padding: 0.35rem 0.75rem;
   border-radius: 20px;
   font-size: 0.75rem;
   font-weight: 600;
 
   &.iniciante {
-    background: rgba(52, 224, 180, 0.2);
+    background: rgba(52, 224, 180, 0.15);
     color: #34E0B4;
   }
-
   &.intermediario {
-    background: rgba(255, 159, 64, 0.2);
+    background: rgba(255, 159, 64, 0.15);
     color: #FF9F40;
   }
-
   &.avancado {
-    background: rgba(255, 60, 172, 0.2);
+    background: rgba(255, 60, 172, 0.15);
     color: #FF3CAC;
   }
 }
 
 .status-badge {
   display: inline-block;
-  padding: 0.3rem 0.8rem;
+  padding: 0.35rem 0.75rem;
   border-radius: 20px;
   font-size: 0.75rem;
   font-weight: 600;
 
   &.ativa {
-    background: rgba(52, 224, 180, 0.2);
+    background: rgba(52, 224, 180, 0.15);
     color: #34E0B4;
   }
-
   &.inativa {
-    background: rgba(255, 99, 71, 0.2);
+    background: rgba(255, 99, 71, 0.15);
     color: #FF6347;
   }
 }
 
 .data {
-  font-size: 0.85rem;
   color: #A0A0A0;
+  font-size: 0.85rem;
 }
 
 .acoes {
@@ -404,8 +388,8 @@
   width: 32px;
   height: 32px;
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.1);
+  background: transparent;
   color: #A0A0A0;
   cursor: pointer;
   display: flex;
@@ -414,29 +398,28 @@
   transition: all 0.3s;
 
   &:hover {
-    background: rgba(255, 60, 172, 0.2);
-    border-color: #FF3CAC;
-    color: #FF3CAC;
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
   }
 }
 
 .empty-state {
   text-align: center;
-  padding: 3rem 2rem;
-  color: #A0A0A0;
+  padding: 3rem;
 
   svg {
+    color: #404040;
     margin-bottom: 1rem;
-    opacity: 0.5;
   }
 
   h3 {
-    font-size: 1.2rem;
     color: #fff;
+    font-size: 1.1rem;
     margin-bottom: 0.5rem;
   }
 
   p {
+    color: #606060;
     margin-bottom: 1.5rem;
   }
 }
@@ -454,15 +437,23 @@
 
   .sidebar-header {
     justify-content: center;
-  }
-
-  .logo, .admin-label, .admin-details {
-    display: none;
+    .logo, .admin-label { display: none; }
   }
 
   .nav-item {
     justify-content: center;
     padding: 1rem;
+    span { display: none; }
+  }
+
+  .sidebar-footer {
+    padding: 0.75rem;
+  }
+
+  .admin-info { display: none; }
+
+  .btn-logout {
+    span { display: none; }
   }
 
   .main-content {
@@ -474,10 +465,7 @@
     grid-template-columns: 2fr 1fr 1fr 80px;
   }
 
-  .table-header span:nth-child(4),
-  .table-row .data {
-    display: none;
-  }
+  .data { display: none; }
 }
 
 @media (max-width: 768px) {
@@ -487,19 +475,14 @@
 
   .content-header {
     flex-direction: column;
-    gap: 1rem;
     align-items: flex-start;
+    gap: 1rem;
   }
 
   .table-header,
   .table-row {
-    grid-template-columns: 1fr 80px;
+    grid-template-columns: 1fr 1fr 80px;
   }
 
-  .table-header span:nth-child(2),
-  .table-header span:nth-child(3),
-  .table-row .nivel-badge,
-  .table-row .status-badge {
-    display: none;
-  }
+  .nivel-badge { display: none; }
 }

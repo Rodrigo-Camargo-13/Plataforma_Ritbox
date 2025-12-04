@@ -8,7 +8,13 @@
   font-family: 'Poppins', sans-serif;
 }
 
-/* ================== HEADER (REUSO) ================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ================== HEADER ================== */
 .header {
   position: fixed;
   top: 0;
@@ -16,7 +22,7 @@
   right: 0;
   z-index: 1000;
   width: 100%;
-  padding: 0.5rem 0;
+  padding: clamp(0.4rem, 1vw, 0.6rem) 0;
   background: linear-gradient(90deg, #ff3cac 0%, #784ba0 50%, #2b86c5 100%);
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
 }
@@ -24,7 +30,7 @@
 .header-content {
   max-width: 1400px;
   margin: 0 auto;
-  padding: 0 2rem;
+  padding: 0 clamp(1rem, 4vw, 2rem);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -33,54 +39,32 @@
 .logo {
   cursor: pointer;
   transition: all 0.3s;
-  display: flex;
-  align-items: center;
 
   .logo-text {
-    font-size: 2rem;
+    font-size: clamp(1.4rem, 3vw, 2rem);
     font-weight: 900;
     background: linear-gradient(135deg, #FFFFFF 0%, #FFE5F5 50%, #FFFFFF 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
     letter-spacing: -2px;
-    text-transform: capitalize;
     filter: drop-shadow(0 2px 8px rgba(255, 255, 255, 0.3));
-    font-family: 'Poppins', 'Montserrat', sans-serif;
-    position: relative;
-    
-    &::after {
-      content: 'GabiFit';
-      position: absolute;
-      left: 0;
-      top: 0;
-      z-index: -1;
-      background: linear-gradient(135deg, #FF3CAC 0%, #784BA0 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      filter: blur(15px);
-      opacity: 0.6;
-    }
   }
 
   &:hover {
     transform: scale(1.05);
-    
-    .logo-text {
-      filter: drop-shadow(0 4px 12px rgba(255, 255, 255, 0.5));
-    }
   }
 }
 
 .nav {
   display: flex;
-  gap: 2.5rem;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
 
   a {
     color: #fff;
     text-decoration: none;
     font-weight: 500;
+    font-size: clamp(0.85rem, 1.2vw, 1rem);
     transition: all 0.3s;
     position: relative;
 
@@ -105,10 +89,11 @@
   background: linear-gradient(135deg, #6A11CB, #2575FC);
   border: none;
   color: white;
-  padding: 0.6rem 1.5rem;
+  padding: clamp(0.5rem, 1vw, 0.7rem) clamp(1rem, 2vw, 1.8rem);
   border-radius: 30px;
   cursor: pointer;
   font-weight: 600;
+  font-size: clamp(0.8rem, 1.1vw, 0.95rem);
   transition: all 0.3s;
   box-shadow: 0 4px 15px rgba(37, 117, 252, 0.3);
 
@@ -118,6 +103,62 @@
   }
 }
 
+/* ================== HAMBURGER MOBILE ================== */
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  font-size: clamp(1.5rem, 4vw, 1.8rem);
+  color: #fff;
+  cursor: pointer;
+  padding: 0.5rem;
+  line-height: 1;
+}
+
+.mobile-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  flex-direction: column;
+  background: rgba(0, 0, 0, 0.98);
+  padding: 1rem 1.5rem;
+  gap: 0;
+  backdrop-filter: blur(10px);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+
+  a {
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: 500;
+    text-decoration: none;
+    padding: 1rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    &:hover {
+      color: #34E0B4;
+    }
+  }
+
+  .mobile-cadastro {
+    background: linear-gradient(135deg, #6A11CB, #2575FC);
+    text-align: center;
+    border-radius: 25px;
+    border-bottom: none;
+    margin-top: 1rem;
+    padding: 0.75rem;
+  }
+}
+
+.mobile-menu.open {
+  display: flex !important;
+}
+
 /* ================== LOGIN SECTION ================== */
 .login-section {
   position: relative;
@@ -125,36 +166,20 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 90px 2rem 30px;
+  padding: clamp(80px, 12vw, 110px) clamp(1rem, 4vw, 2rem) clamp(30px, 5vw, 50px);
 
   &::before {
     content: '';
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(135deg, 
-      #0A0A0A 0%, 
-      #1A0E2E 30%, 
-      #0A0A0A 60%, 
-      #1A0E2E 100%);
-    animation: gradientShift 15s ease infinite;
+    inset: 0;
+    background: linear-gradient(135deg, #0A0A0A 0%, #1A0E2E 30%, #0A0A0A 60%, #1A0E2E 100%);
     z-index: 0;
-  }
-
-  @keyframes gradientShift {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.8; }
   }
 }
 
 .geometric-pattern {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
+  inset: 0;
   opacity: 0.1;
   background-image: 
     repeating-linear-gradient(45deg, transparent, transparent 35px, rgba(52, 224, 180, 0.1) 35px, rgba(52, 224, 180, 0.1) 70px),
@@ -167,7 +192,7 @@
   z-index: 2;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 4rem;
+  gap: clamp(2rem, 5vw, 4rem);
   max-width: 1100px;
   width: 100%;
   align-items: center;
@@ -178,20 +203,20 @@
   background: rgba(255, 255, 255, 0.05);
   backdrop-filter: blur(20px);
   border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 30px;
-  padding: 2rem 2.5rem;
+  border-radius: clamp(16px, 3vw, 24px);
+  padding: clamp(1.25rem, 3vw, 2rem);
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
 }
 
 .card-header {
-  margin-bottom: 1.5rem;
+  margin-bottom: clamp(0.75rem, 2vw, 1.25rem);
 }
 
 .card-title {
-  font-size: 2rem;
+  font-size: clamp(1.4rem, 3.5vw, 1.8rem);
   font-weight: 900;
   line-height: 1.2;
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.3rem;
 
   .word {
     display: block;
@@ -207,34 +232,35 @@
 
 .card-subtitle {
   color: #A0A0A0;
-  font-size: 0.95rem;
+  font-size: clamp(0.8rem, 1.3vw, 0.9rem);
 }
 
 /* ================== FORM ================== */
 .login-form {
   display: flex;
   flex-direction: column;
-  gap: 1.2rem;
+  gap: clamp(0.6rem, 1.5vw, 1rem);
 }
 
 .form-group {
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
+  gap: 0.3rem;
 
   label {
     color: #fff;
     font-weight: 500;
-    font-size: 0.85rem;
+    font-size: clamp(0.75rem, 1.1vw, 0.85rem);
   }
 
   input {
     background: rgba(255, 255, 255, 0.05);
     border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 12px;
-    padding: 0.8rem;
+    border-radius: 10px;
+    padding: clamp(0.6rem, 1.2vw, 0.8rem);
     color: #fff;
-    font-size: 0.95rem;
+    font-size: clamp(0.8rem, 1.2vw, 0.9rem);
+    font-family: 'Poppins', sans-serif;
     transition: all 0.3s;
 
     &::placeholder {
@@ -245,7 +271,7 @@
       outline: none;
       border-color: #FF3CAC;
       background: rgba(255, 255, 255, 0.08);
-      box-shadow: 0 0 20px rgba(255, 60, 172, 0.2);
+      box-shadow: 0 0 15px rgba(255, 60, 172, 0.2);
     }
 
     &:disabled {
@@ -259,7 +285,8 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-top: -0.3rem;
+  flex-wrap: wrap;
+  gap: 0.5rem;
 }
 
 .checkbox-label {
@@ -267,12 +294,12 @@
   align-items: center;
   gap: 0.5rem;
   cursor: pointer;
-  font-size: 0.85rem;
+  font-size: clamp(0.7rem, 1vw, 0.8rem);
   color: #A0A0A0;
 
   input[type="checkbox"] {
-    width: 16px;
-    height: 16px;
+    width: 14px;
+    height: 14px;
     cursor: pointer;
   }
 }
@@ -280,7 +307,8 @@
 .forgot-password {
   color: #FF3CAC;
   text-decoration: none;
-  font-size: 0.85rem;
+  font-size: clamp(0.7rem, 1vw, 0.8rem);
+  cursor: pointer;
   transition: all 0.3s;
 
   &:hover {
@@ -292,38 +320,31 @@
   background: rgba(255, 60, 60, 0.1);
   border: 1px solid rgba(255, 60, 60, 0.3);
   color: #FF3C3C;
-  padding: 0.8rem;
-  border-radius: 12px;
-  font-size: 0.85rem;
+  padding: clamp(0.5rem, 1vw, 0.7rem);
+  border-radius: 10px;
+  font-size: clamp(0.7rem, 1vw, 0.8rem);
   text-align: center;
-  animation: shake 0.3s;
-}
-
-@keyframes shake {
-  0%, 100% { transform: translateX(0); }
-  25% { transform: translateX(-5px); }
-  75% { transform: translateX(5px); }
 }
 
 .btn-submit {
   background: linear-gradient(135deg, #FF3CAC, #34E0B4);
   color: #000;
   border: none;
-  padding: 0.9rem 2rem;
+  padding: clamp(0.65rem, 1.3vw, 0.8rem) clamp(1.25rem, 2.5vw, 1.75rem);
   border-radius: 50px;
   font-weight: 700;
-  font-size: 0.95rem;
+  font-size: clamp(0.8rem, 1.2vw, 0.9rem);
   cursor: pointer;
   transition: all 0.3s;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  margin-top: 0.5rem;
+  margin-top: 0.3rem;
 
   &:hover:not(:disabled) {
     transform: translateY(-2px);
-    box-shadow: 0 12px 35px rgba(255, 60, 172, 0.5);
+    box-shadow: 0 10px 30px rgba(255, 60, 172, 0.5);
   }
 
   &:disabled {
@@ -337,9 +358,9 @@
   display: flex;
   align-items: center;
   gap: 1rem;
-  margin: 1.5rem 0;
+  margin: clamp(0.75rem, 1.5vw, 1.25rem) 0;
   color: #ffffff;
-  font-size: 0.85rem;
+  font-size: clamp(0.7rem, 1vw, 0.8rem);
 
   &::before,
   &::after {
@@ -353,7 +374,7 @@
 /* ================== SOCIAL LOGIN ================== */
 .social-login {
   display: flex;
-  gap: 1rem;
+  gap: 0.75rem;
 }
 
 .social-btn {
@@ -362,15 +383,20 @@
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  padding: 0.8rem;
+  padding: clamp(0.55rem, 1.1vw, 0.7rem);
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 12px;
+  border-radius: 10px;
   color: #fff;
   font-weight: 500;
-  font-size: 0.9rem;
+  font-size: clamp(0.75rem, 1.1vw, 0.85rem);
   cursor: pointer;
   transition: all 0.3s;
+
+  svg {
+    width: clamp(14px, 2vw, 18px);
+    height: clamp(14px, 2vw, 18px);
+  }
 
   &:hover:not(:disabled) {
     background: rgba(255, 255, 255, 0.1);
@@ -384,10 +410,10 @@
 }
 
 .card-footer {
-  margin-top: 1.5rem;
+  margin-top: clamp(0.75rem, 1.5vw, 1.25rem);
   text-align: center;
   color: #A0A0A0;
-  font-size: 0.85rem;
+  font-size: clamp(0.7rem, 1vw, 0.8rem);
 }
 
 .link-cadastro {
@@ -417,14 +443,14 @@
 }
 
 .circle-1 {
-  width: 300px;
-  height: 300px;
+  width: clamp(180px, 22vw, 280px);
+  height: clamp(180px, 22vw, 280px);
   border-color: rgba(255, 60, 172, 0.2);
 }
 
 .circle-2 {
-  width: 400px;
-  height: 400px;
+  width: clamp(250px, 28vw, 380px);
+  height: clamp(250px, 28vw, 380px);
   border-color: rgba(52, 224, 180, 0.2);
   animation-direction: reverse;
 }
@@ -439,18 +465,18 @@
   z-index: 2;
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: clamp(0.75rem, 1.5vw, 1.25rem);
 }
 
 .feature-item {
   display: flex;
   align-items: flex-start;
-  gap: 1.5rem;
-  padding: 1.2rem;
+  gap: clamp(0.75rem, 1.5vw, 1.25rem);
+  padding: clamp(0.75rem, 1.5vw, 1rem);
   background: rgba(255, 255, 255, 0.05);
   backdrop-filter: blur(10px);
   border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 20px;
+  border-radius: 16px;
   transition: all 0.3s;
 
   &:hover {
@@ -460,8 +486,8 @@
 }
 
 .feature-icon {
-  font-size: 2rem;
-  min-width: 50px;
+  font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+  min-width: clamp(35px, 5vw, 45px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -469,9 +495,9 @@
 
 .feature-text {
   h3 {
-    font-size: 1.1rem;
+    font-size: clamp(0.85rem, 1.3vw, 1rem);
     font-weight: 700;
-    margin-bottom: 0.3rem;
+    margin-bottom: 0.2rem;
     background: linear-gradient(135deg, #FF3CAC, #34E0B4);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -480,40 +506,39 @@
 
   p {
     color: #A0A0A0;
-    font-size: 0.85rem;
+    font-size: clamp(0.7rem, 1vw, 0.8rem);
   }
 }
 
-/* ================== FOOTER (REUSO) ================== */
+/* ================== FOOTER ================== */
 .footer {
   position: relative;
   background: rgba(10, 10, 10, 0.95);
   backdrop-filter: blur(10px);
   border-top: 1px solid rgba(255, 255, 255, 0.1);
-  margin-top: auto;
 }
 
 .footer-container {
   max-width: 1400px;
   margin: 0 auto;
-  padding: 0.4rem 2rem 0.2rem;
+  padding: clamp(0.3rem, 0.8vw, 0.5rem) clamp(1rem, 4vw, 2rem);
 }
 
 .footer-content {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 0.3rem;
+  margin-bottom: 0.25rem;
 }
 
 .footer-brand {
   display: flex;
   flex-direction: column;
-  gap: 0.2rem;
+  gap: 0.15rem;
 }
 
 .footer-logo {
-  font-size: 0.95rem;
+  font-size: clamp(0.8rem, 1.2vw, 0.95rem);
   font-weight: 900;
   background: linear-gradient(135deg, #FF3CAC, #34E0B4);
   -webkit-background-clip: text;
@@ -522,43 +547,42 @@
 }
 
 .footer-tagline {
-  font-size: 0.65rem;
+  font-size: clamp(0.5rem, 0.8vw, 0.65rem);
   color: #808080;
 }
 
 .footer-social {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 0.3rem;
 }
 
 .footer-title {
-  font-size: 0.7rem;
+  font-size: clamp(0.55rem, 0.85vw, 0.7rem);
   font-weight: 600;
   color: #fff;
-  margin-bottom: 0.2rem;
 }
 
 .social-links {
   display: flex;
-  gap: 0.6rem;
+  gap: clamp(0.35rem, 0.8vw, 0.5rem);
 }
 
 .social-link {
   display: flex;
   align-items: center;
-  gap: 0.3rem;
-  padding: 0.3rem 0.7rem;
+  gap: 0.25rem;
+  padding: clamp(0.2rem, 0.5vw, 0.3rem) clamp(0.4rem, 0.8vw, 0.6rem);
   border-radius: 20px;
   text-decoration: none;
-  font-size: 0.7rem;
+  font-size: clamp(0.55rem, 0.85vw, 0.65rem);
   font-weight: 500;
   transition: all 0.3s;
   border: 1px solid rgba(255, 255, 255, 0.1);
 
   svg {
-    width: 12px;
-    height: 12px;
+    width: clamp(10px, 1.3vw, 12px);
+    height: clamp(10px, 1.3vw, 12px);
   }
 
   span {
@@ -567,55 +591,57 @@
 
   &.whatsapp {
     background: rgba(37, 211, 102, 0.1);
-    
     &:hover {
       background: rgba(37, 211, 102, 0.2);
       border-color: #25D366;
-      transform: translateY(-2px);
     }
   }
 
   &.instagram {
     background: rgba(225, 48, 108, 0.1);
-    
     &:hover {
       background: rgba(225, 48, 108, 0.2);
       border-color: #E1306C;
-      transform: translateY(-2px);
     }
   }
 
   &.tiktok {
     background: rgba(0, 242, 234, 0.1);
-    
     &:hover {
       background: rgba(0, 242, 234, 0.2);
       border-color: #00F2EA;
-      transform: translateY(-2px);
     }
   }
 }
 
 .footer-bottom {
   text-align: center;
-  padding-top: 0.3rem;
+  padding-top: 0.25rem;
   border-top: 1px solid rgba(255, 255, 255, 0.05);
 
   p {
-    font-size: 0.6rem;
+    font-size: clamp(0.45rem, 0.7vw, 0.55rem);
     color: #606060;
   }
 }
 
-/* ================== RESPONSIVO ================== */
+/* ================== RESPONSIVO - TABLET ================== */
 @media (max-width: 1024px) {
   .nav {
     display: none;
   }
 
+  .btn-cadastro {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
   .login-container {
     grid-template-columns: 1fr;
-    gap: 2rem;
+    max-width: 420px;
   }
 
   .login-visual {
@@ -623,30 +649,78 @@
   }
 }
 
+/* ================== RESPONSIVO - MOBILE ================== */
 @media (max-width: 768px) {
   .login-section {
-    padding: 80px 1rem 20px;
+    padding-top: 65px;
+    padding-bottom: 20px;
   }
 
   .login-card {
-    padding: 1.5rem;
-  }
-
-  .card-title {
-    font-size: 1.8rem;
+    padding: 1.1rem;
   }
 
   .social-login {
     flex-direction: column;
+    gap: 0.6rem;
   }
 
   .footer-content {
     flex-direction: column;
-    gap: 1rem;
+    gap: 0.6rem;
     text-align: center;
   }
 
+  .footer-brand {
+    align-items: center;
+  }
+
+  .footer-social {
+    align-items: center;
+  }
+
   .social-links {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+
+/* ================== RESPONSIVO - MOBILE SMALL ================== */
+@media (max-width: 480px) {
+  .login-section {
+    padding-top: 58px;
+    padding-bottom: 15px;
+  }
+
+  .login-card {
+    padding: 1rem;
+    border-radius: 14px;
+  }
+
+  .form-options {
     flex-direction: column;
+    align-items: flex-start;
+    gap: 0.6rem;
+  }
+}
+
+/* ================== RESPONSIVO - MOBILE EXTRA SMALL ================== */
+@media (max-width: 360px) {
+  .login-section {
+    padding-top: 55px;
+    padding-bottom: 10px;
+  }
+
+  .login-card {
+    padding: 0.85rem;
+    border-radius: 12px;
+  }
+
+  .social-link span {
+    display: none;
+  }
+
+  .social-link {
+    padding: 0.3rem;
   }
 }

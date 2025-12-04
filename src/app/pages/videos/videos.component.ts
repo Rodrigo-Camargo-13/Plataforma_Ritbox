@@ -1,58 +1,68 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule, Router } from '@angular/router';
-import { AulasService } from '../../admin/services/aulas.service';
-import { Aula } from '../../admin/models/aula.model';
+import { FormsModule } from '@angular/forms';
+import { AulasService, Aula } from '../../admin/services/aulas.service';
+import { AlunasService } from '../../admin/services/alunas.service';
 
 @Component({
   selector: 'app-videos',
   standalone: true,
-  imports: [CommonModule, RouterModule],
+  imports: [CommonModule, RouterModule, FormsModule],
   templateUrl: './videos.component.html',
   styleUrls: ['./videos.component.scss']
 })
 export class VideosComponent implements OnInit {
-  userEmail: string = '';
-  filtroAtivo: string = 'todos';
-  
   videos: Aula[] = [];
   videosFiltrados: Aula[] = [];
+  termoBusca = '';
+  filtroNivel = '';
+  filtroAtivo = 'todos';
+  userEmail = '';
 
   constructor(
-    private readonly router: Router,
-    private readonly aulasService: AulasService
+    private readonly aulasService: AulasService,
+    private readonly alunasService: AlunasService,
+    private readonly router: Router
   ) {}
 
-  ngOnInit() {
-    this.userEmail = localStorage.getItem('ritbox_user_email') || 'usuario@email.com';
-    this.carregarAulas();
+  ngOnInit(): void {
+    this.carregarVideos();
+    const usuario = this.alunasService.getUsuarioLogado();
+    this.userEmail = usuario?.email || '';
   }
 
-  carregarAulas(): void {
-    // Pega apenas aulas ATIVAS do serviço
-    this.videos = this.aulasService.getAulasAtivas();
-    this.videosFiltrados = [...this.videos];
+  carregarVideos(): void {
+    this.aulasService.getAulasAtivas().subscribe({
+      next: (aulas) => {
+        this.videos = aulas;
+        this.videosFiltrados = aulas;
+      },
+      error: (err) => console.error('Erro ao carregar vídeos:', err)
+    });
   }
 
-  filtrar(nivel: string) {
-    this.filtroAtivo = nivel;
-    
-    if (nivel === 'todos') {
-      this.videosFiltrados = [...this.videos];
-    } else {
-      this.videosFiltrados = this.videos.filter(
-        video => video.nivel.toLowerCase() === nivel.toLowerCase()
-      );
+  filtrar(nivel?: string): void {
+    if (nivel) {
+      this.filtroAtivo = nivel;
+      this.filtroNivel = nivel === 'todos' ? '' : nivel;
     }
+    
+    this.videosFiltrados = this.videos.filter(v => {
+      const matchBusca = !this.termoBusca || 
+        v.titulo.toLowerCase().includes(this.termoBusca.toLowerCase()) ||
+        v.descricao.toLowerCase().includes(this.termoBusca.toLowerCase());
+      const matchNivel = !this.filtroNivel || v.nivel.toLowerCase() === this.filtroNivel.toLowerCase();
+      return matchBusca && matchNivel;
+    });
   }
 
-  abrirVideo(id: string) {
-    this.router.navigate(['/video-player', id]);
+  abrirVideo(id: number): void {
+    this.router.navigate(['/video', id]);
   }
 
-  logout() {
-    localStorage.removeItem('ritbox_user_token');
-    localStorage.removeItem('ritbox_user_email');
-    this.router.navigate(['/']);
+  logout(): void {
+    this.alunasService.logout();
+    this.router.navigate(['/login']);
   }
 }

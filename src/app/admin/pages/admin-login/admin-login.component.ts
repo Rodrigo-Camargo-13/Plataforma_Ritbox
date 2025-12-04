@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
@@ -80,7 +80,6 @@ import { AdminAuthService } from '../../services/admin-auth.service';
       background: linear-gradient(135deg, #0A0A0A 0%, #1A0E2E 50%, #0A0A0A 100%);
       padding: 2rem;
     }
-
     .login-card {
       background: rgba(255, 255, 255, 0.05);
       backdrop-filter: blur(20px);
@@ -90,12 +89,7 @@ import { AdminAuthService } from '../../services/admin-auth.service';
       width: 100%;
       max-width: 420px;
     }
-
-    .login-header {
-      text-align: center;
-      margin-bottom: 2rem;
-    }
-
+    .login-header { text-align: center; margin-bottom: 2rem; }
     .admin-badge {
       display: inline-block;
       background: linear-gradient(135deg, #FF3CAC, #784BA0);
@@ -107,44 +101,17 @@ import { AdminAuthService } from '../../services/admin-auth.service';
       letter-spacing: 2px;
       margin-bottom: 1rem;
     }
-
-    .login-header h1 {
-      font-size: 1.8rem;
-      font-weight: 900;
-      color: #fff;
-      margin-bottom: 0.5rem;
-    }
-
+    .login-header h1 { font-size: 1.8rem; font-weight: 900; color: #fff; margin-bottom: 0.5rem; }
     .gradient {
       background: linear-gradient(135deg, #FF3CAC, #34E0B4);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
     }
-
-    .login-header p {
-      color: #A0A0A0;
-      font-size: 0.9rem;
-    }
-
-    .login-form {
-      display: flex;
-      flex-direction: column;
-      gap: 1.2rem;
-    }
-
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 0.4rem;
-    }
-
-    .form-group label {
-      color: #fff;
-      font-weight: 500;
-      font-size: 0.85rem;
-    }
-
+    .login-header p { color: #A0A0A0; font-size: 0.9rem; }
+    .login-form { display: flex; flex-direction: column; gap: 1.2rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+    .form-group label { color: #fff; font-weight: 500; font-size: 0.85rem; }
     .form-group input {
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid rgba(255, 255, 255, 0.1);
@@ -155,26 +122,10 @@ import { AdminAuthService } from '../../services/admin-auth.service';
       font-family: inherit;
       transition: all 0.3s;
     }
-
-    .form-group input::placeholder {
-      color: #606060;
-    }
-
-    .form-group input:focus {
-      outline: none;
-      border-color: #FF3CAC;
-      background: rgba(255, 255, 255, 0.08);
-    }
-
-    .password-field {
-      position: relative;
-    }
-
-    .password-field input {
-      width: 100%;
-      padding-right: 50px;
-    }
-
+    .form-group input::placeholder { color: #606060; }
+    .form-group input:focus { outline: none; border-color: #FF3CAC; background: rgba(255, 255, 255, 0.08); }
+    .password-field { position: relative; }
+    .password-field input { width: 100%; padding-right: 50px; }
     .toggle-password {
       position: absolute;
       right: 12px;
@@ -187,11 +138,7 @@ import { AdminAuthService } from '../../services/admin-auth.service';
       padding: 0;
       transition: color 0.3s;
     }
-
-    .toggle-password:hover {
-      color: #FF3CAC;
-    }
-
+    .toggle-password:hover { color: #FF3CAC; }
     .error-message {
       display: flex;
       align-items: center;
@@ -203,7 +150,6 @@ import { AdminAuthService } from '../../services/admin-auth.service';
       border-radius: 10px;
       font-size: 0.85rem;
     }
-
     .btn-login {
       background: linear-gradient(135deg, #FF3CAC, #784BA0);
       color: #fff;
@@ -216,37 +162,14 @@ import { AdminAuthService } from '../../services/admin-auth.service';
       transition: all 0.3s;
       margin-top: 0.5rem;
     }
-
-    .btn-login:hover:not(:disabled) {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 30px rgba(255, 60, 172, 0.4);
-    }
-
-    .btn-login:disabled {
-      opacity: 0.7;
-      cursor: not-allowed;
-    }
-
-    .login-footer {
-      text-align: center;
-      margin-top: 1.5rem;
-      padding-top: 1.5rem;
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
-    }
-
-    .login-footer a {
-      color: #A0A0A0;
-      text-decoration: none;
-      font-size: 0.9rem;
-      transition: color 0.3s;
-    }
-
-    .login-footer a:hover {
-      color: #34E0B4;
-    }
+    .btn-login:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(255, 60, 172, 0.4); }
+    .btn-login:disabled { opacity: 0.7; cursor: not-allowed; }
+    .login-footer { text-align: center; margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid rgba(255, 255, 255, 0.1); }
+    .login-footer a { color: #A0A0A0; text-decoration: none; font-size: 0.9rem; transition: color 0.3s; }
+    .login-footer a:hover { color: #34E0B4; }
   `]
 })
-export class AdminLoginComponent {
+export class AdminLoginComponent implements OnInit {
   email = '';
   senha = '';
   erro = '';
@@ -256,7 +179,9 @@ export class AdminLoginComponent {
   constructor(
     private readonly adminAuth: AdminAuthService,
     private readonly router: Router
-  ) {
+  ) {}
+
+  ngOnInit(): void {
     if (this.adminAuth.isAuthenticated()) {
       this.router.navigate(['/admin/dashboard']);
     }
@@ -266,16 +191,19 @@ export class AdminLoginComponent {
     this.erro = '';
     this.loading = true;
 
-    setTimeout(() => {
-      const resultado = this.adminAuth.login(this.email, this.senha);
-      
-      if (resultado.success) {
-        this.router.navigate(['/admin/dashboard']);
-      } else {
-        this.erro = resultado.message;
+    this.adminAuth.login(this.email, this.senha).subscribe({
+      next: (response) => {
+        if (response.success) {
+          this.router.navigate(['/admin/dashboard']);
+        } else {
+          this.erro = response.message;
+        }
+        this.loading = false;
+      },
+      error: (error) => {
+        this.erro = error.error?.message || 'Erro ao fazer login.';
+        this.loading = false;
       }
-      
-      this.loading = false;
-    }, 800);
+    });
   }
 }

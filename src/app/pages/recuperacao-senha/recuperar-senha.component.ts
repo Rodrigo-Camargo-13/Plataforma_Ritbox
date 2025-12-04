@@ -16,8 +16,17 @@ export class RecuperarSenhaComponent {
   successMessage: string = '';
   isLoading: boolean = false;
   emailSent: boolean = false;
+  menuOpen: boolean = false;
 
   constructor(private readonly router: Router) {}
+
+  toggleMenu(): void {
+    this.menuOpen = !this.menuOpen;
+  }
+
+  closeMenu(): void {
+    this.menuOpen = false;
+  }
 
   onSubmit() {
     this.errorMessage = '';

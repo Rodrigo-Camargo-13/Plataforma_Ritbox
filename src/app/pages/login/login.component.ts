@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule, Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
@@ -11,34 +11,42 @@ import { AlunasService } from '../../admin/services/alunas.service';
   templateUrl: './login.component.html',
   styleUrl: './login.component.scss'
 })
-export class LoginComponent {
+export class LoginComponent implements OnInit {
   email: string = '';
   password: string = '';
   errorMessage: string = '';
   successMessage: string = '';
   isLoading: boolean = false;
+  menuOpen: boolean = false;
 
   constructor(
     private readonly router: Router,
     private readonly alunasService: AlunasService
-  ) {
-    // Se já está logado, redireciona
+  ) {}
+
+  ngOnInit(): void {
     if (this.alunasService.isLoggedIn()) {
       this.router.navigate(['/meus-treinos']);
     }
+  }
+
+  toggleMenu(): void {
+    this.menuOpen = !this.menuOpen;
+  }
+
+  closeMenu(): void {
+    this.menuOpen = false;
   }
 
   onSubmit() {
     this.errorMessage = '';
     this.successMessage = '';
 
-    // Validar campos
     if (!this.email || !this.password) {
       this.errorMessage = 'Por favor, preencha todos os campos';
       return;
     }
 
-    // Validar formato de email
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(this.email)) {
       this.errorMessage = 'Email inválido';
@@ -47,70 +55,71 @@ export class LoginComponent {
 
     this.isLoading = true;
 
-    // Login usando o serviço
-    setTimeout(() => {
-      const resultado = this.alunasService.login(this.email, this.password);
-
-      if (resultado.success) {
-        this.successMessage = 'Login realizado com sucesso!';
-        
-        // Redirecionar para meus treinos
-        setTimeout(() => {
-          this.router.navigate(['/meus-treinos']);
-        }, 800);
-      } else {
-        this.errorMessage = resultado.message;
+    this.alunasService.login(this.email, this.password).subscribe({
+      next: (response) => {
+        if (response.success) {
+          this.successMessage = 'Login realizado com sucesso!';
+          setTimeout(() => {
+            this.router.navigate(['/meus-treinos']);
+          }, 800);
+        } else {
+          this.errorMessage = response.message;
+        }
+        this.isLoading = false;
+      },
+      error: (error) => {
+        this.errorMessage = error.error?.message || 'Erro ao fazer login. Tente novamente.';
+        this.isLoading = false;
       }
-
-      this.isLoading = false;
-    }, 800);
+    });
   }
 
   loginWithGoogle() {
     this.isLoading = true;
     this.errorMessage = '';
 
-    // Simular login com Google (em produção, integrar Firebase Auth)
-    setTimeout(() => {
-      // Em produção, esses dados viriam do Google OAuth
-      const googleEmail = 'usuario@gmail.com';
-      const googleNome = 'Usuário Google';
+    const googleEmail = 'usuario@gmail.com';
+    const googleNome = 'Usuário Google';
 
-      const resultado = this.alunasService.loginSocial(googleEmail, googleNome, 'google');
-
-      if (resultado.success) {
-        this.router.navigate(['/meus-treinos']);
-      } else {
-        this.errorMessage = resultado.message;
+    this.alunasService.loginSocial(googleEmail, googleNome, 'google').subscribe({
+      next: (response) => {
+        if (response.success) {
+          this.router.navigate(['/meus-treinos']);
+        } else {
+          this.errorMessage = response.message;
+        }
+        this.isLoading = false;
+      },
+      error: (error) => {
+        this.errorMessage = error.error?.message || 'Erro ao fazer login com Google.';
+        this.isLoading = false;
       }
-
-      this.isLoading = false;
-    }, 1500);
+    });
   }
 
   loginWithFacebook() {
     this.isLoading = true;
     this.errorMessage = '';
 
-    // Simular login com Facebook (em produção, integrar Firebase Auth)
-    setTimeout(() => {
-      // Em produção, esses dados viriam do Facebook OAuth
-      const fbEmail = 'usuario@facebook.com';
-      const fbNome = 'Usuário Facebook';
+    const fbEmail = 'usuario@facebook.com';
+    const fbNome = 'Usuário Facebook';
 
-      const resultado = this.alunasService.loginSocial(fbEmail, fbNome, 'facebook');
-
-      if (resultado.success) {
-        this.router.navigate(['/meus-treinos']);
-      } else {
-        this.errorMessage = resultado.message;
+    this.alunasService.loginSocial(fbEmail, fbNome, 'facebook').subscribe({
+      next: (response) => {
+        if (response.success) {
+          this.router.navigate(['/meus-treinos']);
+        } else {
+          this.errorMessage = response.message;
+        }
+        this.isLoading = false;
+      },
+      error: (error) => {
+        this.errorMessage = error.error?.message || 'Erro ao fazer login com Facebook.';
+        this.isLoading = false;
       }
-
-      this.isLoading = false;
-    }, 1500);
+    });
   }
 
-  // Navegar para página de recuperação de senha
   goToRecuperarSenha() {
     this.router.navigate(['/recuperacao-senha']);
   }

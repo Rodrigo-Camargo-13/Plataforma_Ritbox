@@ -1,192 +1,88 @@
 import { Injectable } from '@angular/core';
-import { BehaviorSubject, Observable } from 'rxjs';
-import { Aula } from '../models/aula.model';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
+import { map } from 'rxjs/operators';
+
+export interface Aula {
+  id: number;
+  titulo: string;
+  descricao: string;
+  youtube_url: string;
+  youtube_id: string;
+  thumbnail: string;
+  duracao: string;
+  nivel: 'Iniciante' | 'Intermediario' | 'Avancado';
+  calorias: string;
+  categoria: string;
+  dicas: string[];
+  ativa: boolean;
+  criado_em: Date;
+  atualizado_em: Date;
+}
 
 @Injectable({
   providedIn: 'root'
 })
 export class AulasService {
-  private readonly STORAGE_KEY = 'gabifit_aulas';
-  private aulasSubject = new BehaviorSubject<Aula[]>(this.carregarAulas());
+  private readonly API_URL = '/api';
 
-  constructor() {
-    // Inicializa com aulas de exemplo se não existir
-    if (!localStorage.getItem(this.STORAGE_KEY)) {
-      this.inicializarAulasExemplo();
-    }
-  }
+  constructor(private readonly http: HttpClient) {}
 
-  // Observable para componentes se inscreverem
-  get aulas$(): Observable<Aula[]> {
-    return this.aulasSubject.asObservable();
-  }
+  // ===== CRUD =====
 
-  // Retorna apenas aulas ativas (para alunas)
-  getAulasAtivas(): Aula[] {
-    return this.aulasSubject.value.filter(aula => aula.ativa);
-  }
-
-  // Retorna todas as aulas (para admin)
-  getTodasAulas(): Aula[] {
-    return this.aulasSubject.value;
-  }
-
-  // Busca aula por ID
-  getAulaPorId(id: string): Aula | undefined {
-    return this.aulasSubject.value.find(aula => aula.id === id);
-  }
-
-  // Adiciona nova aula
-  adicionarAula(aula: Omit<Aula, 'id' | 'criadoEm' | 'atualizadoEm'>): Aula {
-    const novaAula: Aula = {
-      ...aula,
-      id: this.gerarId(),
-      criadoEm: new Date(),
-      atualizadoEm: new Date()
-    };
-
-    const aulas = [...this.aulasSubject.value, novaAula];
-    this.salvarAulas(aulas);
-    return novaAula;
-  }
-
-  // Atualiza aula existente
-  atualizarAula(id: string, dadosAtualizados: Partial<Aula>): Aula | null {
-    const aulas = this.aulasSubject.value;
-    const index = aulas.findIndex(a => a.id === id);
-    
-    if (index === -1) return null;
-
-    aulas[index] = {
-      ...aulas[index],
-      ...dadosAtualizados,
-      atualizadoEm: new Date()
-    };
-
-    this.salvarAulas(aulas);
-    return aulas[index];
-  }
-
-  // Remove aula
-  removerAula(id: string): boolean {
-    const aulas = this.aulasSubject.value.filter(a => a.id !== id);
-    
-    if (aulas.length === this.aulasSubject.value.length) return false;
-    
-    this.salvarAulas(aulas);
-    return true;
-  }
-
-  // Ativa/Desativa aula
-  toggleAulaAtiva(id: string): Aula | null {
-    const aula = this.getAulaPorId(id);
-    if (!aula) return null;
-    
-    return this.atualizarAula(id, { ativa: !aula.ativa });
-  }
-
-  // Extrai ID do YouTube da URL
-  extrairYoutubeId(url: string): string {
-    const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|&v=)([^#&?]*).*/;
-    const match = url.match(regExp);
-    return (match && match[2].length === 11) ? match[2] : '';
-  }
-
-  // Gera thumbnail do YouTube
-  gerarThumbnail(youtubeId: string): string {
-    return `https://img.youtube.com/vi/${youtubeId}/maxresdefault.jpg`;
-  }
-
-  // Filtra aulas por nível
-  filtrarPorNivel(nivel: string): Aula[] {
-    if (nivel === 'todos') {
-      return this.getAulasAtivas();
-    }
-    return this.getAulasAtivas().filter(
-      aula => aula.nivel.toLowerCase() === nivel.toLowerCase()
+  getTodasAulas(): Observable<Aula[]> {
+    return this.http.get<Aula[]>(`${this.API_URL}/aulas`).pipe(
+      map(aulas => aulas.map(a => ({
+        ...a,
+        dicas: typeof a.dicas === 'string' ? JSON.parse(a.dicas) : a.dicas || []
+      })))
     );
   }
 
-  // ===== MÉTODOS PRIVADOS =====
-
-  private carregarAulas(): Aula[] {
-    const dados = localStorage.getItem(this.STORAGE_KEY);
-    if (!dados) return [];
-    
-    try {
-      const aulas = JSON.parse(dados);
-      // Converte strings de data para objetos Date
-      return aulas.map((a: any) => ({
+  getAulasAtivas(): Observable<Aula[]> {
+    return this.http.get<Aula[]>(`${this.API_URL}/aulas/ativas`).pipe(
+      map(aulas => aulas.map(a => ({
         ...a,
-        criadoEm: new Date(a.criadoEm),
-        atualizadoEm: new Date(a.atualizadoEm)
-      }));
-    } catch {
-      return [];
-    }
+        dicas: typeof a.dicas === 'string' ? JSON.parse(a.dicas) : a.dicas || []
+      })))
+    );
   }
 
-  private salvarAulas(aulas: Aula[]): void {
-    localStorage.setItem(this.STORAGE_KEY, JSON.stringify(aulas));
-    this.aulasSubject.next(aulas);
+  getAulaPorId(id: number): Observable<Aula> {
+    return this.http.get<Aula>(`${this.API_URL}/aulas/${id}`).pipe(
+      map(a => ({
+        ...a,
+        dicas: typeof a.dicas === 'string' ? JSON.parse(a.dicas) : a.dicas || []
+      }))
+    );
   }
 
-  private gerarId(): string {
-    return 'aula_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+  adicionarAula(aula: Omit<Aula, 'id' | 'criado_em' | 'atualizado_em'>): Observable<{ success: boolean; id: number }> {
+    return this.http.post<{ success: boolean; id: number }>(`${this.API_URL}/aulas`, aula);
   }
 
-  private inicializarAulasExemplo(): void {
-    const aulasExemplo: Aula[] = [
-      {
-        id: 'aula_1',
-        titulo: 'Treino RitBox - Gabi Kanitz',
-        descricao: 'Treino com música ao vivo pela Gabi Kanitz',
-        youtubeUrl: 'https://www.youtube.com/watch?v=rwIOXi2qqrg',
-        youtubeId: 'rwIOXi2qqrg',
-        thumbnail: 'https://img.youtube.com/vi/rwIOXi2qqrg/maxresdefault.jpg',
-        duracao: '1 min',
-        nivel: 'Iniciante',
-        calorias: '50 kcal',
-        categoria: 'RitBox',
-        dicas: ['Mantenha o ritmo', 'Hidrate-se bem'],
-        ativa: true,
-        criadoEm: new Date(),
-        atualizadoEm: new Date()
-      },
-      {
-        id: 'aula_2',
-        titulo: 'Dance Fitness - Ritmo Latino',
-        descricao: 'Queime calorias dançando ao som de músicas latinas contagiantes',
-        youtubeUrl: 'https://www.youtube.com/watch?v=3JZ_D3ELwOQ',
-        youtubeId: '3JZ_D3ELwOQ',
-        thumbnail: 'https://img.youtube.com/vi/3JZ_D3ELwOQ/maxresdefault.jpg',
-        duracao: '20 min',
-        nivel: 'Intermediario',
-        calorias: '200 kcal',
-        categoria: 'Dance',
-        dicas: ['Siga o ritmo da música', 'Divirta-se!'],
-        ativa: true,
-        criadoEm: new Date(),
-        atualizadoEm: new Date()
-      },
-      {
-        id: 'aula_3',
-        titulo: 'Cardio Explosivo - Sem Equipamento',
-        descricao: 'Treino cardio intenso que não requer nenhum equipamento especial',
-        youtubeUrl: 'https://www.youtube.com/watch?v=ml6cT4AZdqI',
-        youtubeId: 'ml6cT4AZdqI',
-        thumbnail: 'https://img.youtube.com/vi/ml6cT4AZdqI/maxresdefault.jpg',
-        duracao: '30 min',
-        nivel: 'Avancado',
-        calorias: '350 kcal',
-        categoria: 'Cardio',
-        dicas: ['Faça aquecimento', 'Respeite seus limites'],
-        ativa: true,
-        criadoEm: new Date(),
-        atualizadoEm: new Date()
-      }
-    ];
+  atualizarAula(id: number, aula: Partial<Aula>): Observable<{ success: boolean }> {
+    return this.http.put<{ success: boolean }>(`${this.API_URL}/aulas/${id}`, aula);
+  }
 
-    this.salvarAulas(aulasExemplo);
+  toggleAulaAtiva(id: number): Observable<{ success: boolean }> {
+    return this.http.patch<{ success: boolean }>(`${this.API_URL}/aulas/${id}/toggle`, {});
+  }
+
+  removerAula(id: number): Observable<{ success: boolean }> {
+    return this.http.delete<{ success: boolean }>(`${this.API_URL}/aulas/${id}`);
+  }
+
+  // ===== HELPERS =====
+
+  extrairYoutubeId(url: string): string {
+    if (!url) return '';
+    const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|&v=)([^#&?]*).*/;
+    const match = regExp.exec(url);
+    return match?.[2]?.length === 11 ? match[2] : '';
+  }
+
+  gerarThumbnail(youtubeId: string): string {
+    return `https://img.youtube.com/vi/${youtubeId}/maxresdefault.jpg`;
   }
 }

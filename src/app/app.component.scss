@@ -1,12 +1,38 @@
-:host {
-  display: block;
-  width: 100%;
-  height: 100vh;
-  overflow: hidden;
+/* Importar fonte Poppins */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap');
+
+/* Reset global */
+* {
   margin: 0;
   padding: 0;
+  box-sizing: border-box;
 }
 
-router-outlet {
-  display: none;
+html, body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background: #000;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Desktop - trava scroll */
+@media (min-width: 769px) {
+  html, body {
+    overflow: hidden;
+    position: fixed;
+    inset: 0;
+  }
+}
+
+/* Mobile - libera scroll */
+@media (max-width: 768px) {
+  html, body {
+    overflow-x: hidden;
+    overflow-y: auto;
+    position: static;
+    height: auto;
+    min-height: 100%;
+  }
 }

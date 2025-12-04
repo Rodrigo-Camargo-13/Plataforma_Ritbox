@@ -10,5 +10,13 @@ import { RouterModule } from '@angular/router';
   styleUrl: './video-demo.component.scss'
 })
 export class VideoDemoComponent {
+  menuOpen: boolean = false;
 
+  toggleMenu(): void {
+    this.menuOpen = !this.menuOpen;
+  }
+
+  closeMenu(): void {
+    this.menuOpen = false;
+  }
 }

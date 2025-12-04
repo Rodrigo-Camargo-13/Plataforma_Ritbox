@@ -1,18 +1,32 @@
 <header class="header">
   <div class="header-content">
     <div class="logo" (click)="onLogoClick()">
-      <span class="logo-text">GabiFit</span>
+      <span class="logo-text">GabisFit</span>
     </div>
 
     <nav class="nav">
-      <a routerLink="/">Início</a>
+      <a routerLink="/" class="active">Início</a>
       <a routerLink="/meus-treinos">Vídeos</a>
       <a routerLink="/contato">Contato</a>
       <a routerLink="/outros">Outros</a>
     </nav>
 
     <button class="btn-login" routerLink="/login">Entrar</button>
+
+    <!-- HAMBURGER MOBILE -->
+    <button class="menu-toggle" (click)="toggleMenu()">
+      {{ menuOpen ? '✕' : '☰' }}
+    </button>
   </div>
+
+  <!-- MENU MOBILE -->
+  <nav class="mobile-menu" [class.open]="menuOpen">
+    <a routerLink="/" (click)="closeMenu()" class="active">Início</a>
+    <a routerLink="/meus-treinos" (click)="closeMenu()">Vídeos</a>
+    <a routerLink="/contato" (click)="closeMenu()">Contato</a>
+    <a routerLink="/outros" (click)="closeMenu()">Outros</a>
+    <a routerLink="/login" (click)="closeMenu()" class="mobile-login">Entrar</a>
+  </nav>
 </header>
 
 <section class="hero">
@@ -129,7 +143,7 @@
     </div>
 
     <div class="footer-bottom">
-      <p>&copy; 2025 RitBox. Todos os direitos reservados.</p>
+      <p>&copy; 2025 DataAccent. Todos os direitos reservados.</p>
     </div>
   </div>
 </footer>

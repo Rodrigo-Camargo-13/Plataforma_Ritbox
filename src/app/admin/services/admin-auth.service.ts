@@ -1,81 +1,85 @@
 import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
-import { BehaviorSubject, Observable } from 'rxjs';
+import { Observable, BehaviorSubject } from 'rxjs';
+import { tap } from 'rxjs/operators';
+
+export interface Admin {
+  id: number;
+  nome: string;
+  email: string;
+}
+
+export interface LoginResponse {
+  success: boolean;
+  message: string;
+  token?: string;
+  admin?: Admin;
+}
 
 @Injectable({
   providedIn: 'root'
 })
 export class AdminAuthService {
-  private readonly ADMIN_TOKEN_KEY = 'gabifit_admin_token';
-  private readonly ADMIN_EMAIL_KEY = 'gabifit_admin_email';
+  private readonly API_URL = '/api';
+  private readonly TOKEN_KEY = 'gabifit_admin_token';
+  private readonly ADMIN_KEY = 'gabifit_admin_data';
   
-  // CREDENCIAIS DO ADMIN - Sua cliente vai usar isso
-  // Em produção, isso deveria estar em um backend seguro
-  private readonly ADMIN_CREDENTIALS = {
-    email: 'gabi@gabifit.com',
-    senha: 'GabiFit@2025', // Senha que sua cliente vai usar
-    nome: 'Gabi Kanitz'
-  };
+  private readonly adminLogado = new BehaviorSubject<Admin | null>(null);
 
-  private loggedIn = new BehaviorSubject<boolean>(this.isAuthenticated());
-
-  constructor(private readonly router: Router) {}
-
-  get isLoggedIn$(): Observable<boolean> {
-    return this.loggedIn.asObservable();
+  constructor(
+    private readonly http: HttpClient,
+    private readonly router: Router
+  ) {
+    this.verificarSessao();
   }
 
-  isAuthenticated(): boolean {
-    return !!localStorage.getItem(this.ADMIN_TOKEN_KEY);
-  }
-
-  getAdminEmail(): string {
-    return localStorage.getItem(this.ADMIN_EMAIL_KEY) || '';
-  }
-
-  getAdminNome(): string {
-    return this.ADMIN_CREDENTIALS.nome;
-  }
-
-  login(email: string, senha: string): { success: boolean; message: string } {
-    // Valida credenciais
-    if (email === this.ADMIN_CREDENTIALS.email && senha === this.ADMIN_CREDENTIALS.senha) {
-      const token = this.gerarToken();
-      localStorage.setItem(this.ADMIN_TOKEN_KEY, token);
-      localStorage.setItem(this.ADMIN_EMAIL_KEY, email);
-      this.loggedIn.next(true);
-      
-      return { success: true, message: 'Login realizado com sucesso!' };
+  private verificarSessao(): void {
+    const token = localStorage.getItem(this.TOKEN_KEY);
+    const adminData = localStorage.getItem(this.ADMIN_KEY);
+    if (token && adminData) {
+      this.adminLogado.next(JSON.parse(adminData));
     }
+  }
 
-    return { success: false, message: 'Email ou senha incorretos.' };
+  login(email: string, senha: string): Observable<LoginResponse> {
+    return this.http.post<LoginResponse>(`${this.API_URL}/admin/login`, { email, senha }).pipe(
+      tap(response => {
+        if (response.success && response.token && response.admin) {
+          localStorage.setItem(this.TOKEN_KEY, response.token);
+          localStorage.setItem(this.ADMIN_KEY, JSON.stringify(response.admin));
+          this.adminLogado.next(response.admin);
+        }
+      })
+    );
   }
 
   logout(): void {
-    localStorage.removeItem(this.ADMIN_TOKEN_KEY);
-    localStorage.removeItem(this.ADMIN_EMAIL_KEY);
-    this.loggedIn.next(false);
+    localStorage.removeItem(this.TOKEN_KEY);
+    localStorage.removeItem(this.ADMIN_KEY);
+    this.adminLogado.next(null);
     this.router.navigate(['/admin/login']);
   }
 
-  // Altera senha do admin (salva no localStorage para persistência simples)
-  alterarSenha(senhaAtual: string, novaSenha: string): { success: boolean; message: string } {
-    const senhasSalvas = localStorage.getItem('gabifit_admin_senha_custom');
-    const senhaAtualCorreta = senhasSalvas || this.ADMIN_CREDENTIALS.senha;
-
-    if (senhaAtual !== senhaAtualCorreta) {
-      return { success: false, message: 'Senha atual incorreta.' };
-    }
-
-    if (novaSenha.length < 6) {
-      return { success: false, message: 'A nova senha deve ter pelo menos 6 caracteres.' };
-    }
-
-    localStorage.setItem('gabifit_admin_senha_custom', novaSenha);
-    return { success: true, message: 'Senha alterada com sucesso!' };
+  isAuthenticated(): boolean {
+    return !!localStorage.getItem(this.TOKEN_KEY);
   }
 
-  private gerarToken(): string {
-    return 'admin_' + Date.now() + '_' + Math.random().toString(36).substr(2, 16);
+  getAdmin(): Admin | null {
+    return this.adminLogado.value;
+  }
+
+  getAdminNome(): string {
+    const admin = this.getAdmin();
+    return admin?.nome || 'Admin';
+  }
+
+  getAdminEmail(): string {
+    const admin = this.getAdmin();
+    return admin?.email || '';
+  }
+
+  getToken(): string | null {
+    return localStorage.getItem(this.TOKEN_KEY);
   }
 }

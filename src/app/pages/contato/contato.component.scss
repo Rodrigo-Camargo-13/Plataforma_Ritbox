@@ -3,8 +3,7 @@
   display: flex;
   flex-direction: column;
   width: 100%;
-  height: 100vh;
-  overflow: hidden;
+  min-height: 100vh;
   background: #000;
   color: #fff;
   font-family: 'Poppins', sans-serif;
@@ -24,9 +23,9 @@
   right: 0;
   z-index: 1000;
   width: 100%;
-  padding: 0.15rem 0;
+  padding: 0.5rem 0;
   background: linear-gradient(90deg, #ff3cac 0%, #784ba0 50%, #2b86c5 100%);
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.4);
 }
 
 .header-content {
@@ -44,6 +43,7 @@
   color: #fff;
 }
 
+/* ================== NAV DESKTOP ================== */
 .nav {
   display: flex;
   gap: 2rem;
@@ -81,6 +81,62 @@
   }
 }
 
+/* ================== HAMBURGER BUTTON ================== */
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 1.8rem;
+  color: #fff;
+  cursor: pointer;
+  padding: 0.25rem;
+  line-height: 1;
+}
+
+/* ================== MOBILE MENU ================== */
+.mobile-menu {
+  display: none;
+  position: fixed;
+  top: 52px;
+  left: 0;
+  right: 0;
+  flex-direction: column;
+  width: 100%;
+  background: rgba(0,0,0,0.95);
+  padding: 1.5rem;
+  gap: 1.25rem;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  backdrop-filter: blur(10px);
+  z-index: 999;
+
+  a {
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: 500;
+    text-decoration: none;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    &:hover {
+      color: #34E0B4;
+    }
+  }
+}
+
+.mobile-menu.open {
+  display: flex;
+  animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
 /* ================== CONTATO SECTION ================== */
 .contato-section {
   position: relative;
@@ -88,30 +144,25 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding-top: 50px;
+  padding-top: 80px;
+  padding-bottom: 2rem;
+}
 
-  &::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(135deg, 
+.contato-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, 
       #0A0A0A 0%, 
       #1A0E2E 30%, 
       #0A0A0A 60%, 
       #1A0E2E 100%);
-    z-index: 0;
-  }
+  z-index: 0;
 }
 
 .geometric-pattern {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
+  inset: 0;
   opacity: 0.1;
   background-image: 
     repeating-linear-gradient(45deg, transparent, transparent 35px, rgba(52, 224, 180, 0.1) 35px, rgba(52, 224, 180, 0.1) 70px),
@@ -129,14 +180,14 @@
   max-width: 1100px;
   width: 100%;
   padding: 0 2rem;
-  align-items: stretch; /* BLOCOS MESMA ALTURA */
+  align-items: stretch;
 }
 
-/* ================== CONTATO CARD (FORM) ================== */
+/* ================== CONTATO CARD ================== */
 .contato-card {
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(255,255,255,0.05);
   backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255,255,255,0.1);
   border-radius: 20px;
   padding: 1.5rem 2rem;
   display: flex;
@@ -196,8 +247,8 @@
   }
 
   input, select, textarea {
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
     border-radius: 10px;
     padding: 0.6rem 0.9rem;
     color: #fff;
@@ -205,14 +256,12 @@
     font-family: 'Poppins', sans-serif;
     transition: all 0.3s;
 
-    &::placeholder {
-      color: #606060;
-    }
+    &::placeholder { color: #606060; }
 
     &:focus {
       outline: none;
       border-color: #FF3CAC;
-      background: rgba(255, 255, 255, 0.08);
+      background: rgba(255,255,255,0.08);
     }
   }
 
@@ -230,6 +279,7 @@
   }
 }
 
+/* BOTÃO */
 .btn-submit {
   background: linear-gradient(135deg, #FF3CAC, #34E0B4);
   color: #000;
@@ -248,11 +298,11 @@
 
   &:hover {
     transform: translateY(-2px);
-    box-shadow: 0 10px 30px rgba(255, 60, 172, 0.5);
+    box-shadow: 0 10px 30px rgba(255,60,172,0.5);
   }
 }
 
-/* ================== CONTATO INFO (LADO DIREITO) ================== */
+/* ================== CONTATO INFO ================== */
 .contato-info {
   display: flex;
   flex-direction: column;
@@ -271,7 +321,6 @@
 .info-title {
   font-size: 1.6rem;
   font-weight: 900;
-  line-height: 1.1;
   margin-bottom: 1rem;
 }
 
@@ -286,30 +335,30 @@
   align-items: center;
   gap: 1rem;
   padding: 0.8rem 1rem;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
   border-radius: 12px;
   transition: all 0.3s;
 
   &:hover {
     transform: translateX(5px);
-    background: rgba(255, 255, 255, 0.08);
+    background: rgba(255,255,255,0.08);
   }
 
   &.whatsapp {
-    border-color: rgba(37, 211, 102, 0.3);
+    border-color: rgba(37,211,102,0.3);
     .info-icon { color: #25D366; }
     &:hover { border-color: #25D366; }
   }
 
   &.email {
-    border-color: rgba(37, 117, 252, 0.3);
+    border-color: rgba(37,117,252,0.3);
     .info-icon { color: #2575FC; }
     &:hover { border-color: #2575FC; }
   }
 
   &.instagram {
-    border-color: rgba(225, 48, 108, 0.3);
+    border-color: rgba(225,48,108,0.3);
     .info-icon { color: #E1306C; }
     &:hover { border-color: #E1306C; }
   }
@@ -333,8 +382,6 @@
   h3 {
     font-size: 0.95rem;
     font-weight: 700;
-    color: #fff;
-    line-height: 1.2;
     margin-bottom: 0.1rem;
   }
 
@@ -343,26 +390,21 @@
     text-decoration: none;
     font-size: 0.9rem;
     font-weight: 600;
-    display: block;
-    transition: all 0.3s;
 
-    &:hover {
-      color: #FF3CAC;
-    }
+    &:hover { color: #FF3CAC; }
   }
 
   p {
     color: #A0A0A0;
     font-size: 0.7rem;
-    line-height: 1.2;
   }
 }
 
 /* HORÁRIO */
 .horario-card {
   padding: 0.8rem 1rem;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
   border-radius: 12px;
   margin-top: auto;
 
@@ -370,7 +412,6 @@
     font-size: 0.95rem;
     font-weight: 700;
     margin-bottom: 0.5rem;
-    color: #fff;
   }
 }
 
@@ -383,43 +424,40 @@
 .horario-item {
   display: flex;
   justify-content: space-between;
-  align-items: center;
   padding: 0.4rem 0.6rem;
-  background: rgba(0, 0, 0, 0.3);
+  background: rgba(0,0,0,0.3);
   border-radius: 6px;
 
   .dia {
     color: #A0A0A0;
-    font-weight: 500;
     font-size: 0.8rem;
   }
 
   .hora {
     color: #34E0B4;
-    font-weight: 600;
     font-size: 0.8rem;
   }
 }
 
-/* ================== FOOTER - PADRÃO ================== */
+/* ================== FOOTER ================== */
 .footer {
-  background: rgba(10, 10, 10, 0.95);
+  background: rgba(10,10,10,0.95);
   backdrop-filter: blur(10px);
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 1px solid rgba(255,255,255,0.1);
   flex-shrink: 0;
 }
 
 .footer-container {
   max-width: 1400px;
   margin: 0 auto;
-  padding: 0.4rem 2rem 0.2rem;
+  padding: 0.4rem 4rem 0.5rem;
 }
 
 .footer-content {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 0.3rem;
+  margin-bottom: 0.5rem;
 }
 
 .footer-brand {
@@ -434,12 +472,11 @@
   background: linear-gradient(135deg, #FF3CAC, #34E0B4);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  background-clip: text;
 }
 
 .footer-tagline {
   font-size: 0.65rem;
-  color: #808080;
+  color: #fff;
 }
 
 .footer-social {
@@ -451,8 +488,6 @@
 .footer-title {
   font-size: 0.7rem;
   font-weight: 600;
-  color: #fff;
-  margin-bottom: 0.2rem;
 }
 
 .social-links {
@@ -470,7 +505,7 @@
   font-size: 0.7rem;
   font-weight: 500;
   transition: all 0.3s;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(248, 248, 248, 0.1);
 
   svg {
     width: 12px;
@@ -482,30 +517,27 @@
   }
 
   &.whatsapp {
-    background: rgba(37, 211, 102, 0.1);
-    
+    background: rgba(37,211,102,0.1);
     &:hover {
-      background: rgba(37, 211, 102, 0.2);
+      background: rgba(37,211,102,0.2);
       border-color: #25D366;
       transform: translateY(-2px);
     }
   }
 
   &.instagram {
-    background: rgba(225, 48, 108, 0.1);
-    
+    background: rgba(225,48,108,0.1);
     &:hover {
-      background: rgba(225, 48, 108, 0.2);
+      background: rgba(225,48,108,0.2);
       border-color: #E1306C;
       transform: translateY(-2px);
     }
   }
 
   &.tiktok {
-    background: rgba(0, 242, 234, 0.1);
-    
+    background: rgba(0,242,234,0.1);
     &:hover {
-      background: rgba(0, 242, 234, 0.2);
+      background: rgba(0,242,234,0.2);
       border-color: #00F2EA;
       transform: translateY(-2px);
     }
@@ -515,25 +547,121 @@
 .footer-bottom {
   text-align: center;
   padding-top: 0.3rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  border-top: 1px solid rgba(255,255,255,0.05);
 
   p {
     font-size: 0.6rem;
-    color: #606060;
+    color: #fff;
   }
 }
 
 /* ================== RESPONSIVO ================== */
+/* ================== HAMBURGER ================== */
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  color: #fff;
+  cursor: pointer;
+  padding: 0.25rem 0.5rem;
+}
+
+/* ================== MOBILE MENU ================== */
+.mobile-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  flex-direction: column;
+  background: rgba(0,0,0,0.95);
+  padding: 1rem 1.5rem;
+  gap: 0.75rem;
+  backdrop-filter: blur(10px);
+  border-top: 1px solid rgba(255,255,255,0.1);
+
+  a {
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 500;
+    text-decoration: none;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+
+    &:hover { color: #34E0B4; }
+    &.active { color: #34E0B4; }
+  }
+
+  .mobile-login {
+    background: linear-gradient(135deg, #6A11CB, #2575FC);
+    text-align: center;
+    border-radius: 25px;
+    border-bottom: none;
+    margin-top: 0.5rem;
+  }
+}
+
+.mobile-menu.open {
+  display: flex;
+}
+
+/* ================== RESPONSIVO ================== */
+
 @media (max-width: 1024px) {
-  .nav { display: none; }
-  .contato-container { grid-template-columns: 1fr; }
-  :host { overflow-y: auto; height: auto; min-height: 100vh; }
+  .contato-container { grid-template-columns: 1fr; gap: 2rem; }
 }
 
 @media (max-width: 768px) {
-  .contato-section { padding: 50px 1rem 10px; }
-  .contato-card { padding: 1rem; }
+  .nav { display: none !important; }
+  .btn-login { display: none !important; }
+  .menu-toggle { display: block !important; }
+
+  .header-content { padding: 0 1rem; }
+
+  .contato-section { padding: 70px 1rem 1.5rem; }
+  .contato-container { gap: 1.5rem; }
+  .contato-card { padding: 1.25rem; }
+  .card-title { font-size: 1.5rem; }
   .form-row { grid-template-columns: 1fr; }
-  .footer-content { flex-direction: column; gap: 1rem; text-align: center; }
-  .social-links { flex-direction: column; }
+  .info-title { font-size: 1.3rem; }
+
+  .info-cards {
+    gap: 1rem;
+  }
+
+  .horario-card {
+    margin-top: 1rem;
+  }
+
+  .footer-content {
+    flex-direction: column;
+    gap: 1rem;
+    text-align: center;
+  }
+  .social-links { justify-content: center; flex-wrap: wrap; }
+}
+
+@media (max-width: 480px) {
+  .logo { font-size: 1.3rem; }
+  .contato-section { padding: 65px 0.75rem 1rem; }
+  .contato-card { padding: 1rem; }
+  .card-title { font-size: 1.3rem; }
+  .card-subtitle { font-size: 0.8rem; }
+
+  .form-group {
+    label { font-size: 0.75rem; }
+    input, select, textarea { padding: 0.5rem 0.75rem; font-size: 0.8rem; }
+  }
+
+  .btn-submit { padding: 0.7rem 1.25rem; font-size: 0.9rem; }
+  .info-title { font-size: 1.1rem; }
+  .info-card { padding: 0.6rem 0.8rem; }
+  .info-icon svg { width: 22px; height: 22px; }
+  .info-text {
+    h3 { font-size: 0.8rem; }
+    a { font-size: 0.75rem; }
+  }
+  .horario-card { padding: 0.6rem 0.8rem; }
+  .footer-container { padding: 0.4rem 1rem; }
 }

@@ -11,5 +11,13 @@ import { FormsModule } from '@angular/forms';
   styleUrl: './contato.component.scss'
 })
 export class ContatoComponent {
+  menuOpen = false;
 
+  toggleMenu() {
+    this.menuOpen = !this.menuOpen;
+  }
+
+  closeMenu() {
+    this.menuOpen = false;
+  }
 }

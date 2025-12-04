@@ -12,6 +12,9 @@ import { RouterModule, Router } from '@angular/router';
 export class HomeComponent implements OnInit, AfterViewInit {
   @ViewChild('heroVideo') videoElement?: ElementRef<HTMLVideoElement>;
 
+  // Menu mobile
+  menuOpen = false;
+
   // Atalho secreto para admin
   private clickCount = 0;
   private clickTimer: any;
@@ -56,5 +59,14 @@ export class HomeComponent implements OnInit, AfterViewInit {
       this.clickCount = 0;
       this.router.navigate(['/admin']);
     }
+  }
+
+  // Menu mobile
+  toggleMenu(): void {
+    this.menuOpen = !this.menuOpen;
+  }
+
+  closeMenu(): void {
+    this.menuOpen = false;
   }
 }
