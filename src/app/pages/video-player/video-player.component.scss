@@ -3,7 +3,7 @@
   display: block;
   width: 100%;
   height: 100vh;
-  overflow-y: auto !important;  /* ROLAGEM VERTICAL ATIVADA */
+  overflow-y: auto !important;
   overflow-x: hidden;
   background: #000;
   color: #fff;
@@ -59,7 +59,7 @@
   .logo-text {
     font-size: 1.8rem;
     font-weight: 900;
-    background: linear-gradient(135deg, #FFFFFF 0%, #FFE5F5 50%, #FFFFFF 100%);
+    background: #0a0a0a;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -124,31 +124,60 @@
   }
 }
 
+/* ================== ERRO SECTION ================== */
+.erro-section {
+  min-height: calc(100vh - 60px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 2rem;
+}
+
+.erro-container {
+  text-align: center;
+  max-width: 400px;
+  padding: 3rem;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 99, 71, 0.3);
+
+  h2 {
+    color: #FF6347;
+    font-size: 1.5rem;
+    margin: 1.5rem 0 1rem;
+  }
+
+  p {
+    color: #A0A0A0;
+    margin-bottom: 2rem;
+  }
+}
+
+.btn-assinar {
+  background: linear-gradient(135deg, #FF3CAC, #34E0B4);
+  border: none;
+  padding: 1rem 2.5rem;
+  border-radius: 25px;
+  color: #000;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s;
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(255, 60, 172, 0.5);
+  }
+}
+
 /* ================== PLAYER SECTION ================== */
 .player-section {
   position: relative;
   min-height: calc(100vh - 60px);
   padding: 70px 2rem 0;
-  background: linear-gradient(135deg, 
-    #0A0A0A 0%, 
-    #1A0E2E 30%, 
-    #0A0A0A 60%, 
-    #1A0E2E 100%);
+  background: #0a0a0a; 
 }
 
-.geometric-pattern {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0.1;
-  background-image: 
-    repeating-linear-gradient(45deg, transparent, transparent 35px, rgba(52, 224, 180, 0.1) 35px, rgba(52, 224, 180, 0.1) 70px),
-    repeating-linear-gradient(-45deg, transparent, transparent 35px, rgba(255, 60, 172, 0.1) 35px, rgba(255, 60, 172, 0.1) 70px);
-  z-index: 1;
-  pointer-events: none;
-}
 
 /* ================== CONTAINER PRINCIPAL ================== */
 .player-container {
@@ -181,7 +210,7 @@
   width: 100%;
   height: 100%;
   
-  iframe {
+  iframe, video {
     position: absolute;
     top: 0;
     left: 0;
@@ -190,7 +219,7 @@
   }
 }
 
-/* ================== VIDEO DETAILS - UI/UX OTIMIZADO ================== */
+/* ================== VIDEO DETAILS ================== */
 .video-details {
   display: flex;
   flex-direction: column;
@@ -200,7 +229,6 @@
   min-height: 480px;
 }
 
-/* Card principal com conteúdo bem distribuído */
 .details-card {
   background: rgba(255, 255, 255, 0.05);
   backdrop-filter: blur(20px);
@@ -290,7 +318,6 @@
   margin-bottom: 0.8rem;
 }
 
-/* Grid de informações centralizado */
 .video-info-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -353,7 +380,6 @@
   color: #fff;
 }
 
-/* Botões na base do card */
 .action-buttons {
   display: flex;
   flex-direction: column;
@@ -443,7 +469,7 @@
   }
 }
 
-/* ================== SUGESTÕES - CENTRALIZADAS ================== */
+/* ================== SUGESTÕES ================== */
 .sugestoes-container {
   position: relative;
   z-index: 2;
@@ -466,7 +492,6 @@
   background-clip: text;
 }
 
-/* Grid centralizado */
 .sugestoes-grid {
   display: flex;
   justify-content: center;
@@ -475,8 +500,8 @@
 }
 
 .sugestao-card {
-  flex: 0 0 280px;
-  max-width: 280px;
+  flex: 0 0 calc(33.333% - 1rem);
+  max-width: calc(33.333% - 1rem);
   background: rgba(255, 255, 255, 0.05);
   backdrop-filter: blur(20px);
   border: 1px solid rgba(255, 255, 255, 0.1);
@@ -500,7 +525,7 @@
 .sugestao-thumbnail {
   position: relative;
   width: 100%;
-  height: 140px;
+  height: 400px;
   overflow: hidden;
 
   img {
@@ -582,13 +607,12 @@
   to { transform: rotate(360deg); }
 }
 
-/* ================== FOOTER - SEM ESPAÇO PRETO ================== */
+/* ================== FOOTER ================== */
 .footer {
   position: relative;
   background: rgba(10, 10, 10, 0.98);
   backdrop-filter: blur(10px);
   border-top: 1px solid rgba(255, 255, 255, 0.1);
-  /* Remove qualquer margem */
   margin-top: 0;
 }
 
@@ -625,73 +649,6 @@
   color: #808080;
 }
 
-.footer-social {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.footer-title {
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: #fff;
-  margin-bottom: 0.2rem;
-}
-
-.social-links {
-  display: flex;
-  gap: 0.6rem;
-}
-
-.social-link {
-  display: flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.35rem 0.8rem;
-  border-radius: 20px;
-  text-decoration: none;
-  font-size: 0.72rem;
-  font-weight: 500;
-  transition: all 0.3s;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-
-  svg {
-    width: 14px;
-    height: 14px;
-  }
-
-  span {
-    color: #fff;
-  }
-
-  &.whatsapp {
-    background: rgba(37, 211, 102, 0.1);
-    
-    &:hover {
-      background: rgba(37, 211, 102, 0.2);
-      border-color: #25D366;
-    }
-  }
-
-  &.instagram {
-    background: rgba(225, 48, 108, 0.1);
-    
-    &:hover {
-      background: rgba(225, 48, 108, 0.2);
-      border-color: #E1306C;
-    }
-  }
-
-  &.tiktok {
-    background: rgba(0, 242, 234, 0.1);
-    
-    &:hover {
-      background: rgba(0, 242, 234, 0.2);
-      border-color: #00F2EA;
-    }
-  }
-}
-
 .footer-bottom {
   text-align: center;
   padding-top: 0.4rem;
@@ -699,7 +656,7 @@
 
   p {
     font-size: 0.65rem;
-    color: #606060;
+    color: #ffffff;
   }
 }
 
@@ -724,7 +681,7 @@
     max-height: none;
     min-height: auto;
     aspect-ratio: 9/16;
-    max-width: 380px;
+    max-width: calc(33.333% - 1rem);
     margin: 0 auto;
   }
 
@@ -740,6 +697,10 @@
 }
 
 @media (max-width: 768px) {
+  .header-content {
+    padding: 0 1rem;
+  }
+
   .player-section {
     padding: 65px 1rem 0;
   }
@@ -762,15 +723,235 @@
     gap: 1rem;
     text-align: center;
   }
-
-  .social-links {
-    justify-content: center;
-  }
 }
 
 @media (max-width: 480px) {
+  .logo .logo-text {
+    font-size: 1.4rem;
+  }
+
+  .btn-back {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.75rem;
+  }
+
+  .btn-logout {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.75rem;
+  }
+
   .sugestao-card {
     flex: 0 0 100%;
     max-width: 100%;
   }
+  
+  .video-info-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ================== FIX SOCIAL LINKS ================== */
+.footer .social-links {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.footer .social-link {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.8rem;
+  border-radius: 20px;
+  text-decoration: none;
+  font-size: 0.72rem;
+  font-weight: 500;
+  transition: all 0.3s;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+
+  svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  span {
+    color: #fff;
+  }
+
+  &.whatsapp {
+    background: rgba(37, 211, 102, 0.1);
+    svg { fill: #25D366; }
+    &:hover {
+      background: rgba(37, 211, 102, 0.2);
+      border-color: #25D366;
+    }
+  }
+
+  &.instagram {
+    background: rgba(225, 48, 108, 0.1);
+    svg { fill: #E1306C; }
+    &:hover {
+      background: rgba(225, 48, 108, 0.2);
+      border-color: #E1306C;
+    }
+  }
+
+  &.tiktok {
+    background: rgba(0, 242, 234, 0.1);
+    svg { fill: #00F2EA; }
+    &:hover {
+      background: rgba(0, 242, 234, 0.2);
+      border-color: #00F2EA;
+    }
+  }
+}
+
+.footer .footer-social {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.footer .footer-title {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 0.2rem;
+}
+
+/* ================== RESPONSIVO MOBILE ================== */
+@media (max-width: 1024px) {
+  .user-email { display: none; }
+  
+  .player-container {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    min-height: auto;
+  }
+
+  .video-player {
+    height: auto;
+    max-height: none;
+    min-height: auto;
+    aspect-ratio: 9/16;
+    max-width: 450px;
+    margin: 0 auto;
+  }
+
+  .video-details {
+    height: auto;
+    max-height: none;
+    min-height: auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .header-content { padding: 0 1rem; }
+  
+  .btn-back {
+    padding: 0.5rem 0.8rem;
+    font-size: 0.75rem;
+    span { display: none; }
+  }
+  
+  .btn-logout {
+    padding: 0.5rem 0.8rem;
+    font-size: 0.75rem;
+    span { display: none; }
+  }
+
+  .player-section { padding: 60px 1rem 0; }
+  
+  .video-player { max-width: 100%; }
+
+  .video-info-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+  }
+  
+  .info-item { padding: 0.6rem 0.3rem; }
+  .info-icon { width: 30px; height: 30px; }
+  .info-label { font-size: 0.55rem; }
+  .info-value { font-size: 0.7rem; }
+
+  .sugestoes-container { padding: 1.5rem 1rem; }
+  
+  .sugestao-card {
+    flex: 0 0 240px;
+    max-width: 240px;
+  }
+
+  .footer-content {
+    flex-direction: column;
+    gap: 1.5rem;
+    text-align: center;
+  }
+
+  .social-links { justify-content: center; }
+}
+
+@media (max-width: 480px) {
+  .logo .logo-text { font-size: 1.4rem; }
+  
+  .video-title { font-size: 1rem; }
+  .video-description { font-size: 0.7rem; }
+  
+  .btn-action {
+    padding: 0.6rem 0.8rem;
+    font-size: 0.75rem;
+  }
+
+  .sugestao-card {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+  
+  .tips-card {
+    padding: 0.8rem;
+  }
+  
+  .tips-title { font-size: 0.8rem; }
+  .tips-list li { font-size: 0.65rem; }
+}
+
+/* ================== FIX VIDEO MOBILE ================== */
+@media (max-width: 768px) {
+  .video-player {
+    aspect-ratio: 16/9 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 200px !important;
+  }
+  
+  .video-wrapper {
+    position: relative;
+    width: 100%;
+    padding-bottom: 56.25%; /* 16:9 */
+    height: 0;
+    
+    iframe, video {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .video-player {
+    min-height: 180px !important;
+    border-radius: 10px;
+  }
+}
+
+/* Fix para remover qualquer efeito piscando */
+.video-player, .video-wrapper, .video-wrapper iframe, .video-wrapper video {
+  box-shadow: none !important;
+  animation: none !important;
+  transition: none !important;
+}
+.player-section {
+  background: #0a0a0a !important;
 }

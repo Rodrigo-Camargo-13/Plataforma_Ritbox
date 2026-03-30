@@ -11,36 +11,55 @@ import { AdminAuthService } from '../../services/admin-auth.service';
   imports: [CommonModule, RouterModule, FormsModule],
   template: `
     <div class="admin-container">
-      <aside class="sidebar">
+      <!-- MOBILE HEADER -->
+      <header class="mobile-header">
+        <button class="menu-toggle" (click)="toggleMenu()">
+          <svg *ngIf="!menuAberto" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+          <svg *ngIf="menuAberto" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+        <h2 class="mobile-logo">Gabi<span>Fit</span></h2>
+        <span class="admin-badge">ADMIN</span>
+      </header>
+
+      <!-- OVERLAY -->
+      <div class="overlay" [class.active]="menuAberto" (click)="fecharMenu()"></div>
+
+      <!-- SIDEBAR -->
+      <aside class="sidebar" [class.open]="menuAberto">
         <div class="sidebar-header">
           <h2 class="logo">Gabi<span>Fit</span></h2>
           <span class="admin-label">ADMIN</span>
         </div>
         <nav class="sidebar-nav">
-          <a routerLink="/admin/dashboard" routerLinkActive="active" class="nav-item">
+          <a routerLink="/admin/dashboard" routerLinkActive="active" class="nav-item" (click)="fecharMenu()">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
               <rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
             </svg>
-            Dashboard
+            <span>Dashboard</span>
           </a>
-          <a routerLink="/admin/aulas" routerLinkActive="active" class="nav-item">
+          <a routerLink="/admin/aulas" routerLinkActive="active" class="nav-item" (click)="fecharMenu()">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
             </svg>
-            Gerenciar Aulas
+            <span>Gerenciar Aulas</span>
           </a>
-          <a routerLink="/admin/alunas" routerLinkActive="active" class="nav-item">
+          <a routerLink="/admin/alunas" routerLinkActive="active" class="nav-item" (click)="fecharMenu()">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
             </svg>
-            Gerenciar Alunas
+            <span>Gerenciar Alunas</span>
           </a>
-          <a routerLink="/admin/nova-aula" routerLinkActive="active" class="nav-item">
+          <a routerLink="/admin/nova-aula" routerLinkActive="active" class="nav-item" (click)="fecharMenu()">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/>
             </svg>
-            Nova Aula
+            <span>Nova Aula</span>
           </a>
         </nav>
         <div class="sidebar-footer">
@@ -56,18 +75,24 @@ import { AdminAuthService } from '../../services/admin-auth.service';
               <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
               <polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>
             </svg>
-            Sair
+            <span>Sair</span>
           </button>
         </div>
       </aside>
 
+      <!-- MAIN CONTENT -->
       <main class="main-content">
         <header class="content-header">
           <div>
             <h1>Gerenciar Aulas</h1>
             <p>{{ aulas.length }} aulas cadastradas</p>
           </div>
-          <a routerLink="/admin/nova-aula" class="btn-primary">+ Nova Aula</a>
+          <a routerLink="/admin/nova-aula" class="btn-primary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/>
+            </svg>
+            Nova Aula
+          </a>
         </header>
 
         <div class="filters-bar">
@@ -77,34 +102,60 @@ import { AdminAuthService } from '../../services/admin-auth.service';
             </svg>
             <input type="text" [(ngModel)]="termoBusca" (ngModelChange)="filtrar()" placeholder="Buscar aulas...">
           </div>
-          <select [(ngModel)]="filtroNivel" (ngModelChange)="filtrar()">
-            <option value="">Todos os níveis</option>
-            <option value="Iniciante">Iniciante</option>
-            <option value="Intermediario">Intermediário</option>
-            <option value="Avancado">Avançado</option>
-          </select>
-          <select [(ngModel)]="filtroStatus" (ngModelChange)="filtrar()">
-            <option value="">Todos os status</option>
-            <option value="ativa">Ativas</option>
-            <option value="inativa">Inativas</option>
-          </select>
-          <button *ngIf="temFiltrosAtivos" class="btn-limpar" (click)="limparFiltros()">Limpar filtros</button>
+          <div class="filter-group">
+            <select [(ngModel)]="filtroNivel" (ngModelChange)="filtrar()">
+              <option value="">Todos os níveis</option>
+              <option value="Iniciante">Iniciante</option>
+              <option value="Intermediario">Intermediário</option>
+              <option value="Avancado">Avançado</option>
+            </select>
+            <select [(ngModel)]="filtroModulo" (ngModelChange)="filtrar()">
+              <option value="">Todos os módulos</option>
+              <option value="30dias">30 Dias</option>
+              <option value="21dias">21 Dias</option>
+              <option value="5dias">5 Dias</option>
+              <option value="treino_academia">Academia</option>
+              <option value="treino_bimestral">Bimestral</option>
+              <option value="treino_abdomen">Abdômen</option>
+              <option value="cardapio">Cardápio</option>
+              <option value="campanha">Campanha</option>
+            </select>
+            <select [(ngModel)]="filtroStatus" (ngModelChange)="filtrar()">
+              <option value="">Todos os status</option>
+              <option value="ativa">Ativas</option>
+              <option value="inativa">Inativas</option>
+            </select>
+          </div>
+          <button *ngIf="temFiltrosAtivos" class="btn-clear" (click)="limparFiltros()">Limpar filtros</button>
         </div>
 
-        <div class="acoes-massa" *ngIf="aulasSelecionadas.length > 0">
-          <span>{{ aulasSelecionadas.length }} selecionadas</span>
-          <button class="btn-ativar" (click)="ativarSelecionadas()">Ativar</button>
-          <button class="btn-desativar" (click)="desativarSelecionadas()">Desativar</button>
-          <button class="btn-excluir" (click)="confirmarExclusaoMultipla()">Excluir</button>
+        <div class="bulk-actions" *ngIf="aulasSelecionadas.length > 0">
+          <span class="selected-count">{{ aulasSelecionadas.length }} selecionadas</span>
+          <div class="bulk-buttons">
+            <button class="btn-bulk" (click)="ativarSelecionadas()">Ativar</button>
+            <button class="btn-bulk" (click)="desativarSelecionadas()">Desativar</button>
+            <button class="btn-bulk danger" (click)="confirmarExclusaoMultipla()">Excluir</button>
+          </div>
         </div>
 
         <div class="aulas-table" *ngIf="aulasFiltradas.length > 0">
           <div class="table-header">
-            <input type="checkbox" [checked]="todasSelecionadas" (change)="selecionarTodas()">
-            <span>Aula</span><span>Nível</span><span>Status</span><span>Data</span><span>Ações</span>
+            <label class="checkbox-cell">
+              <input type="checkbox" [checked]="todasSelecionadas" (change)="selecionarTodas()">
+              <span class="checkmark"></span>
+            </label>
+            <span>Aula</span>
+            <span class="col-nivel">Nível</span>
+            <span>Status</span>
+            <span class="col-modulo">Módulo</span>
+            <span class="col-data">Data</span>
+            <span>Ações</span>
           </div>
           <div class="table-row" *ngFor="let aula of aulasFiltradas">
-            <input type="checkbox" [checked]="aulasSelecionadas.includes(aula.id)" (change)="toggleSelecao(aula.id)">
+            <label class="checkbox-cell">
+              <input type="checkbox" [checked]="aulasSelecionadas.includes(aula.id)" (change)="toggleSelecao(aula.id)">
+              <span class="checkmark"></span>
+            </label>
             <div class="aula-info">
               <img [src]="aula.thumbnail" [alt]="aula.titulo">
               <div>
@@ -112,11 +163,12 @@ import { AdminAuthService } from '../../services/admin-auth.service';
                 <span class="aula-duracao">{{ aula.duracao }}</span>
               </div>
             </div>
-            <span class="nivel-badge" [class]="aula.nivel.toLowerCase()">{{ aula.nivel }}</span>
+            <span class="nivel-badge col-nivel" [class]="aula.nivel.toLowerCase()">{{ aula.nivel }}</span>
             <span class="status-badge" [class.ativa]="aula.ativa" [class.inativa]="!aula.ativa">
               {{ aula.ativa ? 'Ativa' : 'Inativa' }}
             </span>
-            <span class="data">{{ formatarData(aula.criado_em) }}</span>
+            <span class="modulo-badge col-modulo">{{ formatarModulo(aula.programa) }}</span>
+            <span class="data col-data">{{ formatarData(aula.criado_em) }}</span>
             <div class="acoes">
               <button class="btn-icon" (click)="editarAula(aula.id)" title="Editar">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -129,7 +181,7 @@ import { AdminAuthService } from '../../services/admin-auth.service';
                   <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
                 </svg>
               </button>
-              <button class="btn-icon delete" (click)="confirmarExclusao(aula)" title="Excluir">
+              <button class="btn-icon danger" (click)="confirmarExclusao(aula)" title="Excluir">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
                 </svg>
@@ -150,6 +202,7 @@ import { AdminAuthService } from '../../services/admin-auth.service';
       </main>
     </div>
 
+    <!-- MODAL EXCLUIR -->
     <div class="modal-overlay" *ngIf="mostrarModal" (click)="fecharModal()">
       <div class="modal" (click)="$event.stopPropagation()">
         <h3>Excluir {{ modoExclusao === 'multipla' ? aulasSelecionadas.length + ' aulas' : 'aula' }}?</h3>
@@ -161,8 +214,8 @@ import { AdminAuthService } from '../../services/admin-auth.service';
         </p>
         <p class="modal-warning">Esta ação não pode ser desfeita.</p>
         <div class="modal-actions">
-          <button class="btn-cancelar" (click)="fecharModal()">Cancelar</button>
-          <button class="btn-excluir" (click)="executarExclusao()">Sim, Excluir</button>
+          <button class="btn-secondary" (click)="fecharModal()">Cancelar</button>
+          <button class="btn-danger" (click)="executarExclusao()">Sim, Excluir</button>
         </div>
       </div>
     </div>
@@ -175,14 +228,14 @@ export class GerenciarAulasComponent implements OnInit {
   termoBusca = '';
   filtroNivel = '';
   filtroStatus = '';
-  
+  filtroModulo = '';
   aulasSelecionadas: number[] = [];
   mostrarModal = false;
   aulaParaExcluir: Aula | null = null;
   modoExclusao: 'unica' | 'multipla' = 'unica';
-
   adminNome = '';
   adminEmail = '';
+  menuAberto = false;
 
   constructor(
     private readonly aulasService: AulasService,
@@ -194,6 +247,14 @@ export class GerenciarAulasComponent implements OnInit {
     this.adminNome = this.adminAuth.getAdminNome();
     this.adminEmail = this.adminAuth.getAdminEmail();
     this.carregarDados();
+  }
+
+  toggleMenu(): void {
+    this.menuAberto = !this.menuAberto;
+  }
+
+  fecharMenu(): void {
+    this.menuAberto = false;
   }
 
   carregarDados(): void {
@@ -215,7 +276,8 @@ export class GerenciarAulasComponent implements OnInit {
       const matchStatus = !this.filtroStatus || 
         (this.filtroStatus === 'ativa' && a.ativa) ||
         (this.filtroStatus === 'inativa' && !a.ativa);
-      return matchBusca && matchNivel && matchStatus;
+      const matchModulo = !this.filtroModulo || a.programa === this.filtroModulo;
+      return matchBusca && matchNivel && matchStatus && matchModulo;
     });
   }
 
@@ -223,6 +285,7 @@ export class GerenciarAulasComponent implements OnInit {
     this.termoBusca = '';
     this.filtroNivel = '';
     this.filtroStatus = '';
+    this.filtroModulo = '';
     this.filtrar();
   }
 
@@ -325,6 +388,23 @@ export class GerenciarAulasComponent implements OnInit {
   formatarData(data: Date): string {
     if (!data) return '-';
     return new Date(data).toLocaleDateString('pt-BR');
+  }
+
+  formatarModulo(programa: string | undefined): string {
+    const modulos: {[key: string]: string} = {
+      "30dias": "30 Dias",
+      "21dias": "21 Dias",
+      "5dias": "5 Dias",
+      "treino_academia": "Academia",
+      "treino_bimestral": "Bimestral",
+      "treino_abdomen": "Abdômen",
+      "cardapio": "Cardápio",
+      "campanha": "Campanha",
+      "mentoria": "Mentoria",
+      "aula_vivo": "Aula Vivo"
+    };
+    if (!programa) return "-";
+    return modulos[programa] || programa;
   }
 
   logout(): void {

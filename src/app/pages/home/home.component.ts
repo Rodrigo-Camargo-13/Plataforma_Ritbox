@@ -12,56 +12,89 @@ import { RouterModule, Router } from '@angular/router';
 export class HomeComponent implements OnInit, AfterViewInit {
   @ViewChild('heroVideo') videoElement?: ElementRef<HTMLVideoElement>;
 
-  // Menu mobile
   menuOpen = false;
+  isLoggedIn = false;
 
-  // Atalho secreto para admin
   private clickCount = 0;
   private clickTimer: any;
 
   constructor(private router: Router) {}
 
   ngOnInit(): void {
-    setTimeout(() => {
-      this.playVideo();
-    }, 500);
+    this.checkLogin();
+    this.initVideo();
   }
 
   ngAfterViewInit(): void {
     setTimeout(() => {
       this.playVideo();
-    }, 1000);
+    }, 500);
+  }
+
+  checkLogin(): void {
+    const token = localStorage.getItem('ritbox_user_token');
+    this.isLoggedIn = !!token;
+  }
+
+  initVideo(): void {
+    setTimeout(() => {
+      this.playVideo();
+    }, 300);
   }
 
   playVideo(): void {
     const videos = document.querySelectorAll('video');
     videos.forEach(video => {
       video.muted = true;
-      video.play().catch(err => {
-        console.log('Autoplay bloqueado, tentando novamente...', err);
-        document.addEventListener('click', () => {
-          video.play();
-        }, { once: true });
-      });
+      video.playsInline = true;
+      video.loop = true;
+      
+      const playPromise = video.play();
+      if (playPromise !== undefined) {
+        playPromise.then(() => {
+          console.log('Video playing');
+        }).catch(err => {
+          console.log('Autoplay blocked, waiting for interaction');
+          const playOnInteraction = () => {
+            video.play();
+            document.removeEventListener('click', playOnInteraction);
+            document.removeEventListener('touchstart', playOnInteraction);
+          };
+          document.addEventListener('click', playOnInteraction);
+          document.addEventListener('touchstart', playOnInteraction);
+        });
+      }
     });
   }
 
-  // Clique triplo no logo abre painel admin
+  goToHub(): void {
+    if (this.isLoggedIn) {
+      this.router.navigate(['/hub']);
+    } else {
+      this.router.navigate(['/login']);
+    }
+  }
+
+  logout(): void {
+    localStorage.removeItem('ritbox_user_token');
+    localStorage.removeItem('ritbox_user_email');
+    this.isLoggedIn = false;
+    this.router.navigate(['/']);
+  }
+
   onLogoClick(): void {
     this.clickCount++;
-    
     clearTimeout(this.clickTimer);
     this.clickTimer = setTimeout(() => {
       this.clickCount = 0;
     }, 1000);
-    
+
     if (this.clickCount >= 3) {
       this.clickCount = 0;
       this.router.navigate(['/admin']);
     }
   }
 
-  // Menu mobile
   toggleMenu(): void {
     this.menuOpen = !this.menuOpen;
   }

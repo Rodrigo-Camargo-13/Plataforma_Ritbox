@@ -1,0 +1,320 @@
+.sobre-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #1a1a2e 100%);
+  color: #fff;
+}
+
+// HERO
+.hero-sobre {
+  padding: 100px 20px 60px;
+  
+  .hero-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 60px;
+    
+    @media (max-width: 900px) {
+      flex-direction: column;
+      text-align: center;
+    }
+  }
+  
+  .hero-image {
+    position: relative;
+    flex-shrink: 0;
+    
+    img {
+      width: 320px;
+      height: 320px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 4px solid #ff6b9d;
+      box-shadow: 0 20px 60px rgba(255, 107, 157, 0.3);
+      
+      @media (max-width: 600px) {
+        width: 250px;
+        height: 250px;
+      }
+    }
+    
+    .badge-cref {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(135deg, #ff6b9d, #c44569);
+      padding: 8px 20px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+  }
+  
+  .hero-text {
+    h1 {
+      font-size: 3rem;
+      margin-bottom: 15px;
+      
+      span {
+        color: #ff6b9d;
+      }
+      
+      @media (max-width: 600px) {
+        font-size: 2rem;
+      }
+    }
+    
+    .subtitulo {
+      color: rgba(255,255,255,0.7);
+      font-size: 1.1rem;
+      margin-bottom: 25px;
+    }
+    
+    .hero-destaque {
+      background: rgba(255, 107, 157, 0.1);
+      border-left: 4px solid #ff6b9d;
+      padding: 20px;
+      border-radius: 0 12px 12px 0;
+      margin-bottom: 30px;
+      
+      p {
+        font-size: 1.15rem;
+        line-height: 1.6;
+        margin: 0;
+      }
+    }
+    
+    .btn-comecar {
+      display: inline-block;
+      background: linear-gradient(135deg, #ff6b9d, #c44569);
+      color: #fff;
+      padding: 15px 40px;
+      border-radius: 30px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s;
+      
+      &:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 30px rgba(255, 107, 157, 0.4);
+      }
+    }
+  }
+}
+
+// SEÇÕES GERAIS
+section {
+  padding: 80px 20px;
+  
+  .container {
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+  
+  h2 {
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 50px;
+    
+    span {
+      color: #ff6b9d;
+    }
+    
+    @media (max-width: 600px) {
+      font-size: 1.8rem;
+    }
+  }
+}
+
+// HISTÓRIA
+.secao-historia {
+  background: rgba(255,255,255,0.02);
+  
+  .historia-content {
+    p {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: rgba(255,255,255,0.85);
+      margin-bottom: 20px;
+      
+      strong {
+        color: #ff6b9d;
+      }
+    }
+  }
+}
+
+// ESPECIALIDADES
+.especialidades-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 30px;
+}
+
+.especialidade-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 20px;
+  padding: 35px 25px;
+  text-align: center;
+  transition: all 0.3s;
+  
+  &:hover {
+    transform: translateY(-10px);
+    border-color: #ff6b9d;
+    box-shadow: 0 20px 40px rgba(255, 107, 157, 0.2);
+  }
+  
+  .icone {
+    font-size: 3rem;
+    margin-bottom: 20px;
+  }
+  
+  h3 {
+    font-size: 1.2rem;
+    margin-bottom: 12px;
+    color: #ff6b9d;
+  }
+  
+  p {
+    color: rgba(255,255,255,0.7);
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+}
+
+// MISSÃO
+.secao-missao {
+  background: rgba(255,255,255,0.02);
+  
+  .missao-content {
+    p {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: rgba(255,255,255,0.85);
+      margin-bottom: 20px;
+      
+      strong {
+        color: #ff6b9d;
+      }
+    }
+    
+    blockquote {
+      background: linear-gradient(135deg, rgba(255, 107, 157, 0.1), rgba(196, 69, 105, 0.1));
+      border-left: 4px solid #ff6b9d;
+      padding: 30px;
+      margin: 40px 0 0;
+      border-radius: 0 16px 16px 0;
+      font-size: 1.15rem;
+      font-style: italic;
+      line-height: 1.7;
+      color: rgba(255,255,255,0.9);
+    }
+  }
+}
+
+// CREDENCIAIS
+.credenciais-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 25px;
+}
+
+.credencial {
+  background: rgba(255,255,255,0.05);
+  border-radius: 16px;
+  padding: 30px 20px;
+  text-align: center;
+  
+  .icone {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+  }
+  
+  h4 {
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+    color: #fff;
+  }
+  
+  p {
+    color: rgba(255,255,255,0.6);
+    font-size: 0.9rem;
+  }
+}
+
+// CTA
+.secao-cta {
+  background: linear-gradient(135deg, rgba(255, 107, 157, 0.15), rgba(196, 69, 105, 0.15));
+  text-align: center;
+  
+  p {
+    font-size: 1.2rem;
+    color: rgba(255,255,255,0.8);
+    margin-bottom: 35px;
+  }
+  
+  .cta-buttons {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+    
+    .btn-primary {
+      background: linear-gradient(135deg, #ff6b9d, #c44569);
+      color: #fff;
+      padding: 15px 40px;
+      border-radius: 30px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s;
+      
+      &:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 30px rgba(255, 107, 157, 0.4);
+      }
+    }
+    
+    .btn-whatsapp {
+      background: #25D366;
+      color: #fff;
+      padding: 15px 40px;
+      border-radius: 30px;
+      font-weight: 600;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.3s;
+      
+      &:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 30px rgba(37, 211, 102, 0.4);
+      }
+    }
+  }
+}
+
+/* Botão Voltar */
+.btn-voltar {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  color: #ff6b9d;
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 500;
+  transition: opacity 0.3s;
+  z-index: 100;
+  
+  &:hover {
+    opacity: 0.8;
+  }
+}
+
+.sobre-container {
+  position: relative;
+}

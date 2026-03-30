@@ -1,0 +1,92 @@
+<header class="header">
+  <div class="header-content">
+    <div class="logo" routerLink="/"><span class="logo-text">GabisFit</span></div>
+    <nav class="nav">
+      <a routerLink="/hub">Meus Cursos</a>
+      <a routerLink="/dashboard">Dashboard</a>
+      <a routerLink="/planos">Planos</a>
+    </nav>
+    <button class="btn-logout" (click)="logout()">Sair</button>
+    <button class="menu-toggle" (click)="toggleMenu()">{{ menuAberto ? '✕' : '☰' }}</button>
+  </div>
+  <nav class="mobile-menu" [class.open]="menuAberto">
+    <a routerLink="/hub" (click)="menuAberto = false">Meus Cursos</a>
+    <a routerLink="/dashboard" (click)="menuAberto = false">Dashboard</a>
+    <a routerLink="/planos" (click)="menuAberto = false">Planos</a>
+    <a (click)="logout()" class="mobile-logout">Sair</a>
+  </nav>
+</header>
+
+<!-- Modal PDF -->
+<div class="pdf-modal" *ngIf="pdfAberto">
+  <div class="pdf-modal-header">
+    <h3>{{ pdfTitulo }}</h3>
+    <button class="btn-fechar" (click)="fecharPdf()">✕</button>
+  </div>
+  <div class="pdf-modal-body">
+    <div class="loading-modal" *ngIf="carregandoPdf">
+      <div class="spinner"></div>
+      <p>Carregando PDF...</p>
+    </div>
+    <iframe *ngIf="!carregandoPdf && pdfUrl" [src]="pdfUrl" frameborder="0"></iframe>
+  </div>
+</div>
+
+<!-- Modal Vídeo -->
+<div class="video-modal" *ngIf="videoAberto">
+  <div class="video-modal-header">
+    <h3>{{ videoTitulo }}</h3>
+    <button class="btn-fechar" (click)="fecharVideo()">✕</button>
+  </div>
+  <div class="video-modal-body">
+    <div class="loading-modal" *ngIf="carregandoVideo">
+      <div class="spinner"></div>
+      <p>Carregando vídeo...</p>
+    </div>
+    <iframe *ngIf="!carregandoVideo && videoUrl" [src]="videoUrl" frameborder="0" allowfullscreen></iframe>
+  </div>
+</div>
+
+<section class="modulo-section">
+  <div class="container">
+    <button class="btn-voltar" (click)="irParaHub()">← Voltar aos Meus Cursos</button>
+
+    <div class="modulo-header">
+      <span class="modulo-icon">🏋️</span>
+      <h1>Treinos de Academia</h1>
+      <p>Fichas de treino e vídeos para você arrasar na academia</p>
+    </div>
+
+    <div class="loading" *ngIf="loading">
+      <div class="spinner"></div>
+      <p>Carregando treinos...</p>
+    </div>
+
+    <div class="aulas-grid" *ngIf="!loading && treinos.length > 0">
+      <div *ngFor="let treino of treinos" class="aula-card" (click)="abrirConteudo(treino)">
+        <div class="aula-thumb">
+          <img [src]="treino.thumbnail || 'assets/capas/TREINO_ACADEMIA.jpeg'" [alt]="treino.titulo">
+          <div class="play-icon">{{ treino.tipo === 'pdf' ? '📄' : '▶' }}</div>
+          <span class="duracao" *ngIf="treino.duracao">{{ treino.duracao }}</span>
+          <span class="tipo-badge" [class.pdf]="treino.tipo === 'pdf'" [class.video]="treino.tipo === 'video'">
+            {{ treino.tipo === 'pdf' ? 'PDF' : 'Vídeo' }}
+          </span>
+        </div>
+        <div class="aula-info">
+          <h3>{{ treino.titulo }}</h3>
+          <div class="aula-meta">
+            <span *ngIf="treino.calorias">🔥 {{ treino.calorias }}</span>
+            <span class="nivel" *ngIf="treino.nivel" [ngClass]="treino.nivel.toLowerCase()">{{ treino.nivel }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sem-treinos" *ngIf="!loading && treinos.length === 0">
+      <span>🏋️</span>
+      <h3>Em breve!</h3>
+      <p>As fichas de treino de academia serão disponibilizadas em breve.</p>
+      <button class="btn-voltar-hub" (click)="irParaHub()">Voltar aos Meus Cursos</button>
+    </div>
+  </div>
+</section>

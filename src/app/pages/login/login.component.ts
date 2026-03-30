@@ -26,7 +26,7 @@ export class LoginComponent implements OnInit {
 
   ngOnInit(): void {
     if (this.alunasService.isLoggedIn()) {
-      this.router.navigate(['/meus-treinos']);
+      this.router.navigate(['/hub']);
     }
   }
 
@@ -60,7 +60,7 @@ export class LoginComponent implements OnInit {
         if (response.success) {
           this.successMessage = 'Login realizado com sucesso!';
           setTimeout(() => {
-            this.router.navigate(['/meus-treinos']);
+            this.router.navigate(['/hub']);
           }, 800);
         } else {
           this.errorMessage = response.message;
@@ -84,7 +84,7 @@ export class LoginComponent implements OnInit {
     this.alunasService.loginSocial(googleEmail, googleNome, 'google').subscribe({
       next: (response) => {
         if (response.success) {
-          this.router.navigate(['/meus-treinos']);
+          this.router.navigate(['/hub']);
         } else {
           this.errorMessage = response.message;
         }
@@ -107,7 +107,7 @@ export class LoginComponent implements OnInit {
     this.alunasService.loginSocial(fbEmail, fbNome, 'facebook').subscribe({
       next: (response) => {
         if (response.success) {
-          this.router.navigate(['/meus-treinos']);
+          this.router.navigate(['/hub']);
         } else {
           this.errorMessage = response.message;
         }

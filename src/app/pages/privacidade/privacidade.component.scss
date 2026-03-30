@@ -1,0 +1,90 @@
+.privacidade-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  color: #fff;
+}
+
+.header {
+  background: linear-gradient(90deg, #ff3cac 0%, #784ba0 50%, #2b86c5 100%);
+  padding: 1rem 2rem;
+}
+
+.header-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #fff;
+  text-decoration: none;
+}
+
+nav a {
+  color: #fff;
+  text-decoration: none;
+  margin-left: 2rem;
+  &:hover { opacity: 0.8; }
+}
+
+.content {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 3rem 2rem;
+}
+
+h1 {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+  background: linear-gradient(90deg, #ff6b9d, #c44569);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.updated {
+  color: rgba(255,255,255,0.5);
+  margin-bottom: 2rem;
+}
+
+section {
+  margin-bottom: 2rem;
+}
+
+h2 {
+  color: #ff6b9d;
+  font-size: 1.3rem;
+  margin-bottom: 1rem;
+}
+
+p, li {
+  color: rgba(255,255,255,0.8);
+  line-height: 1.8;
+  margin-bottom: 0.5rem;
+}
+
+ul {
+  padding-left: 1.5rem;
+  margin: 1rem 0;
+}
+
+.footer {
+  text-align: center;
+  padding: 2rem;
+  border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+.footer p {
+  color: #fff;
+  margin-bottom: 1rem;
+}
+
+.footer .links a {
+  color: rgba(255,255,255,0.6);
+  text-decoration: none;
+  margin: 0 1rem;
+  &:hover { color: #ff6b9d; }
+}

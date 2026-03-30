@@ -1,0 +1,105 @@
+<header class="header">
+  <div class="header-content">
+    <div class="logo" routerLink="/"><span class="logo-text">GabisFit</span></div>
+    <nav class="nav">
+      <a routerLink="/hub">Meus Cursos</a>
+      <a routerLink="/dashboard">Dashboard</a>
+      <a routerLink="/planos">Planos</a>
+    </nav>
+    <button class="btn-logout" (click)="logout()">Sair</button>
+    <button class="menu-toggle" (click)="toggleMenu()">{{ menuAberto ? '✕' : '☰' }}</button>
+  </div>
+
+  <nav class="mobile-menu" [class.open]="menuAberto">
+    <a routerLink="/hub" (click)="menuAberto = false">Meus Cursos</a>
+    <a routerLink="/dashboard" (click)="menuAberto = false">Dashboard</a>
+    <a routerLink="/planos" (click)="menuAberto = false">Planos</a>
+    <a (click)="logout()" class="mobile-logout">Sair</a>
+  </nav>
+</header>
+
+<!-- Modal Acesso Negado -->
+<div class="modal-overlay" *ngIf="acessoNegado && !loading">
+  <div class="modal-card">
+    <span class="modal-icon">🔒</span>
+    <h2>Conteúdo Exclusivo</h2>
+    <p>Este módulo está disponível apenas para assinantes dos planos <strong>Bimestral</strong> ou <strong>Anual</strong>.</p>
+    <div class="beneficios">
+      <h4>Com o plano Bimestral ou Anual você tem acesso a:</h4>
+      <ul>
+        <li>✅ Todos os treinos mensais</li>
+        <li>✅ Programa bimestral completo (8 semanas)</li>
+        <li>✅ Cardápios exclusivos</li>
+        <li>✅ Aulas ao vivo</li>
+        <li>✅ Mentoria em grupo</li>
+      </ul>
+    </div>
+    <button class="btn-upgrade" (click)="irParaPlanos()">🚀 Fazer Upgrade do Plano</button>
+  </div>
+</div>
+
+<section class="programas-section" *ngIf="!acessoNegado || loading">
+  <div class="container">
+
+    <!-- Header do Programa -->
+    <div class="programa-header">
+      <button class="btn-voltar" (click)="irParaHub()">← Voltar</button>
+      <h1 class="section-title"><span class="gradient">Programa Bimestral</span></h1>
+      <p class="plano-info">Seu plano: <strong>{{ planoUsuario }}</strong></p>
+    </div>
+
+    <!-- Seletor de Semanas -->
+    <div class="semanas-selector">
+      <h2>Semanas do Programa</h2>
+      <div class="semanas-tabs">
+        <button *ngFor="let semana of getSemanas()" class="semana-tab" [class.active]="semanaSelecionada === semana" (click)="selecionarSemana(semana)">
+          <span class="semana-numero">Semana {{ semana }}</span>
+          <span class="semana-progresso" *ngIf="semanaSelecionada === semana">{{ getProgressoSemana() }}%</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="progresso-bar" *ngIf="aulasFiltradas.length > 0">
+      <div class="progresso-fill" [style.width.%]="getProgressoSemana()"></div>
+    </div>
+
+    <div class="loading" *ngIf="loading">
+      <div class="spinner"></div>
+      <p>Carregando treinos...</p>
+    </div>
+
+    <div class="dias-grid" *ngIf="!loading && !acessoNegado">
+      <div *ngFor="let dia of diasSemana" class="dia-card">
+        <div class="dia-header">
+          <h3>{{ dia.nome }}</h3>
+          <span class="tipo-badge" [ngClass]="dia.tipo">{{ dia.tipoLabel }}</span>
+        </div>
+        <div class="dia-aulas">
+          <div *ngFor="let aula of getAulasDoDia(dia.dia)" class="aula-item" [class.concluida]="isConcluida(aula.id)" (click)="abrirVideo(aula.id)">
+            <div class="aula-thumb">
+              <img [src]="aula.thumbnail || 'assets/placeholder.jpg'" [alt]="aula.titulo">
+              <div class="play-icon">▶</div>
+              <span class="duracao">{{ aula.duracao }}</span>
+              <span class="check-icon" *ngIf="isConcluida(aula.id)">✓</span>
+            </div>
+            <div class="aula-info">
+              <h4>{{ aula.titulo }}</h4>
+              <span class="nivel" [ngClass]="aula.nivel.toLowerCase()">{{ aula.nivel }}</span>
+            </div>
+          </div>
+          <div *ngIf="getAulasDoDia(dia.dia).length === 0" class="sem-aula">
+            <span>🔒</span>
+            <p>Treino em breve</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sem-aulas" *ngIf="!loading && aulasFiltradas.length === 0 && !acessoNegado">
+      <span>📅</span>
+      <h3>Programa em construção</h3>
+      <p>Os treinos bimestrais serão adicionados em breve!</p>
+      <button class="btn-voltar-hub" (click)="irParaHub()">Voltar aos Meus Cursos</button>
+    </div>
+  </div>
+</section>

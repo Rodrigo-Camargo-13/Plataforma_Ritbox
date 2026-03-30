@@ -11,38 +11,66 @@ import { AlunasService } from '../../services/alunas.service';
   imports: [CommonModule, RouterModule],
   template: `
     <div class="admin-container">
-      <aside class="sidebar">
+      <!-- MOBILE HEADER -->
+      <header class="mobile-header">
+        <button class="menu-toggle" (click)="toggleMenu()">
+          <svg *ngIf="!menuAberto" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+          <svg *ngIf="menuAberto" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+        <h2 class="mobile-logo">Gabi<span>Fit</span></h2>
+        <span class="admin-badge">ADMIN</span>
+      </header>
+
+      <!-- OVERLAY -->
+      <div class="overlay" [class.active]="menuAberto" (click)="fecharMenu()"></div>
+
+      <!-- SIDEBAR -->
+      <aside class="sidebar" [class.open]="menuAberto">
         <div class="sidebar-header">
           <h2 class="logo">Gabi<span>Fit</span></h2>
           <span class="admin-label">ADMIN</span>
         </div>
         <nav class="sidebar-nav">
-          <a routerLink="/admin/dashboard" routerLinkActive="active" class="nav-item">
+          <a routerLink="/admin/dashboard" routerLinkActive="active" class="nav-item" (click)="fecharMenu()">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
               <rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
             </svg>
-            Dashboard
+            <span>Dashboard</span>
           </a>
-          <a routerLink="/admin/aulas" routerLinkActive="active" class="nav-item">
+          <a routerLink="/admin/aulas" routerLinkActive="active" class="nav-item" (click)="fecharMenu()">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
             </svg>
-            Gerenciar Aulas
+            <span>Gerenciar Aulas</span>
           </a>
-          <a routerLink="/admin/alunas" routerLinkActive="active" class="nav-item">
+          <a routerLink="/admin/alunas" routerLinkActive="active" class="nav-item" (click)="fecharMenu()">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
               <path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
             </svg>
-            Gerenciar Alunas
+            <span>Gerenciar Alunas</span>
           </a>
-          <a routerLink="/admin/nova-aula" routerLinkActive="active" class="nav-item">
+          <a routerLink="/admin/planos" routerLinkActive="active" class="nav-item" (click)="fecharMenu()">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>
+            </svg>
+            <span>Gerenciar Planos</span>
+          </a>
+          <a routerLink="/admin/nova-aula" routerLinkActive="active" class="nav-item" (click)="fecharMenu()">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/>
             </svg>
-            Nova Aula
-          </a>
+            <span>Nova Aula</span> </a>
+          <a routerLink="/admin/capas" routerLinkActive="active" class="nav-item" (click)="fecharMenu()">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/>
+            </svg>
+            <span>Capas dos Produtos</span> </a>
         </nav>
         <div class="sidebar-footer">
           <div class="admin-info">
@@ -57,10 +85,12 @@ import { AlunasService } from '../../services/alunas.service';
               <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
               <polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>
             </svg>
-            Sair
+            <span>Sair</span>
           </button>
         </div>
       </aside>
+
+      <!-- MAIN CONTENT -->
       <main class="main-content">
         <header class="content-header">
           <div>
@@ -74,6 +104,7 @@ import { AlunasService } from '../../services/alunas.service';
             Nova Aula
           </a>
         </header>
+
         <div class="stats-grid">
           <div class="stat-card">
             <div class="stat-icon green">
@@ -121,6 +152,7 @@ import { AlunasService } from '../../services/alunas.service';
             </div>
           </div>
         </div>
+
         <section class="recent-section">
           <div class="section-header">
             <h2>Últimas Aulas Adicionadas</h2>
@@ -181,6 +213,7 @@ export class AdminDashboardComponent implements OnInit {
   adminEmail = '';
   aulas: Aula[] = [];
   alunasAtivas = 0;
+  menuAberto = false;
 
   constructor(
     private readonly adminAuth: AdminAuthService,
@@ -204,6 +237,14 @@ export class AdminDashboardComponent implements OnInit {
       next: (alunas) => this.alunasAtivas = alunas.filter(a => a.ativa).length,
       error: (err) => console.error('Erro ao carregar alunas:', err)
     });
+  }
+
+  toggleMenu(): void {
+    this.menuAberto = !this.menuAberto;
+  }
+
+  fecharMenu(): void {
+    this.menuAberto = false;
   }
 
   get totalAulas(): number { return this.aulas.length; }

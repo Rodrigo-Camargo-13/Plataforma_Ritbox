@@ -1,0 +1,102 @@
+<div class="planos-container">
+  <header class="planos-nav">
+    <a routerLink="/" class="btn-voltar">← Voltar</a>
+    <span class="logo">GabisFit</span>
+  </header>
+
+  <div class="planos-header">
+    <h1>Escolha seu <span class="destaque">Plano</span></h1>
+    <p>Acesso ilimitado a todos os treinos</p>
+  </div>
+
+  <div class="loading" *ngIf="loading">
+    <div class="spinner"></div>
+  </div>
+
+  <div class="planos-grid" *ngIf="!loading">
+    <div class="plano-card" *ngFor="let plano of planosFiltrados" 
+         [class.destaque]="plano.destaque === 1"
+         [class.processando]="processando && planoSelecionado === plano.id">
+      
+      <div class="badge-popular" *ngIf="plano.destaque === 1">MAIS POPULAR</div>
+      <div class="badge-economia" *ngIf="getEconomia(plano) > 0">-{{ getEconomia(plano) }}%</div>
+
+      <h2>{{ plano.nome }}</h2>
+      <p class="duracao">{{ plano.dias }} dias</p>
+
+      <div class="preco-box">
+        <span class="preco-original" *ngIf="plano.preco_promocional">
+          R$ {{ getPrecoOriginal(plano) }}
+        </span>
+        <div class="preco-atual">
+          <span class="cifrao">R$</span>
+          <span class="valor">{{ formatarPreco(getPreco(plano)).split(',')[0] }}</span>
+          <span class="centavos">,{{ formatarPreco(getPreco(plano)).split(',')[1] }}</span>
+        </div>
+        <p class="parcelado" *ngIf="getParcelas(plano) > 1">
+          ou {{ getParcelas(plano) }}x de <strong>R$ {{ getPrecoParcelado(plano) }}</strong>
+        </p>
+        <p class="por-dia">R$ {{ getPrecoPorDia(plano) }}/dia</p>
+      </div>
+
+      <p class="descricao">{{ plano.descricao }}</p>
+
+      <ul class="beneficios">
+        <li><span>✓</span> Todos os treinos</li>
+        <li><span>✓</span> Novos treinos semanais</li>
+        <li><span>✓</span> Assista onde quiser</li>
+        <li *ngIf="plano.dias >= 90"><span>✓</span> Suporte prioritário</li>
+        <li *ngIf="plano.dias >= 365"><span>✓</span> Conteúdos exclusivos</li>
+      </ul>
+
+      <button class="btn-assinar" (click)="assinar(plano)" [disabled]="processando">
+        <span *ngIf="!(processando && planoSelecionado === plano.id)">Assinar Agora</span>
+        <span *ngIf="processando && planoSelecionado === plano.id" class="loading-btn">
+          <span class="spinner-btn"></span> Aguarde...
+        </span>
+      </button>
+
+      <p class="seguro">🔒 Pagamento seguro</p>
+    </div>
+  </div>
+
+  <div class="faq">
+    <h2>Dúvidas Frequentes</h2>
+    <div class="faq-item">
+      <h3>Como funciona?</h3>
+      <p>Após o pagamento, seu acesso é liberado em até 24 horas.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Posso parcelar?</h3>
+      <p>Sim! Até 12x no cartão de crédito.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Tem garantia?</h3>
+      <p>7 dias de garantia incondicional. Se não gostar, devolvemos seu dinheiro.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Preciso de equipamentos?</h3>
+      <p>Não! Os treinos são feitos apenas com o peso do corpo. Opcionalmente, você pode usar caneleiras e halteres.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Os treinos são para iniciantes?</h3>
+      <p>Sim! Temos treinos para todos os níveis, do iniciante ao avançado.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Quanto tempo duram os treinos?</h3>
+      <p>Entre 30 e 50 minutos, perfeitos para encaixar na sua rotina.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Posso assistir no celular?</h3>
+      <p>Sim! A plataforma funciona em qualquer dispositivo: celular, tablet ou computador.</p>
+    </div>
+    <div class="faq-item">
+      <h3>O que é RitBox?</h3>
+      <p>RitBox é um método de treino que combina exercícios funcionais com música, tornando o treino mais divertido e eficiente. Não é dança!</p>
+    </div>
+    <div class="faq-item">
+      <h3>Como cancelo minha assinatura?</h3>
+      <p>Você pode cancelar a qualquer momento pelo WhatsApp. Sem burocracia!</p>
+    </div>
+  </div>
+</div>

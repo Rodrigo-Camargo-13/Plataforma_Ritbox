@@ -296,6 +296,8 @@
   }
 
   &.whatsapp {
+    border-color: #25D366;
+    svg { fill: #25D366; }
     background: rgba(37, 211, 102, 0.1);
     &:hover {
       background: rgba(37, 211, 102, 0.2);
@@ -304,6 +306,8 @@
   }
 
   &.instagram {
+    border-color: #E1306C;
+    svg { fill: #E1306C; }
     background: rgba(225, 48, 108, 0.1);
     &:hover {
       background: rgba(225, 48, 108, 0.2);
@@ -312,6 +316,8 @@
   }
 
   &.tiktok {
+    border-color: #00F2EA;
+    svg { fill: #00F2EA; }
     background: rgba(0, 242, 234, 0.1);
     &:hover {
       background: rgba(0, 242, 234, 0.2);
@@ -327,7 +333,7 @@
 
   p {
     font-size: clamp(0.35rem, 0.6vw, 0.45rem);
-    color: #606060;
+    color: #ffffff;
   }
 }
 

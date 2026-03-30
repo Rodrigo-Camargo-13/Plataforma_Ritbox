@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule, Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
+import { HttpClient } from '@angular/common/http';
 
 @Component({
   selector: 'app-recuperar-senha',
@@ -18,7 +19,10 @@ export class RecuperarSenhaComponent {
   emailSent: boolean = false;
   menuOpen: boolean = false;
 
-  constructor(private readonly router: Router) {}
+  constructor(
+    private readonly router: Router,
+    private readonly http: HttpClient
+  ) {}
 
   toggleMenu(): void {
     this.menuOpen = !this.menuOpen;
@@ -45,21 +49,33 @@ export class RecuperarSenhaComponent {
 
     this.isLoading = true;
 
-    setTimeout(() => {
-      this.isLoading = false;
-      this.emailSent = true;
-      this.successMessage = 'E-mail enviado com sucesso! Verifique sua caixa de entrada.';
-    }, 1500);
+    this.http.post<{success: boolean; message: string}>('/api/recuperar-senha', { email: this.email }).subscribe({
+      next: (res) => {
+        this.isLoading = false;
+        this.emailSent = true;
+        this.successMessage = res.message || 'E-mail enviado com sucesso! Verifique sua caixa de entrada.';
+      },
+      error: (err) => {
+        this.isLoading = false;
+        this.errorMessage = err.error?.message || 'Erro ao enviar e-mail. Tente novamente.';
+      }
+    });
   }
 
   resendEmail() {
     this.isLoading = true;
     this.successMessage = '';
 
-    setTimeout(() => {
-      this.isLoading = false;
-      this.successMessage = 'E-mail reenviado com sucesso!';
-    }, 1500);
+    this.http.post<{success: boolean; message: string}>('/api/recuperar-senha', { email: this.email }).subscribe({
+      next: (res) => {
+        this.isLoading = false;
+        this.successMessage = 'E-mail reenviado com sucesso!';
+      },
+      error: (err) => {
+        this.isLoading = false;
+        this.errorMessage = err.error?.message || 'Erro ao reenviar e-mail.';
+      }
+    });
   }
 
   backToLogin() {

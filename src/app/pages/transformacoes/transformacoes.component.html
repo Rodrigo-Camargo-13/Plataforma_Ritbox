@@ -1,0 +1,65 @@
+<header class="header">
+  <div class="header-content">
+    <div class="logo" routerLink="/"><span class="logo-text">GabisFit</span></div>
+    <nav class="nav">
+      <a routerLink="/hub">Meus Cursos</a>
+      <a routerLink="/dashboard">Dashboard</a>
+      <a routerLink="/planos">Planos</a>
+    </nav>
+    <button class="btn-logout" (click)="logout()">Sair</button>
+    <button class="menu-toggle" (click)="toggleMenu()">{{ menuAberto ? '✕' : '☰' }}</button>
+  </div>
+  <nav class="mobile-menu" [class.open]="menuAberto">
+    <a routerLink="/hub" (click)="menuAberto = false">Meus Cursos</a>
+    <a routerLink="/dashboard" (click)="menuAberto = false">Dashboard</a>
+    <a routerLink="/planos" (click)="menuAberto = false">Planos</a>
+    <a (click)="logout()" class="mobile-logout">Sair</a>
+  </nav>
+</header>
+
+<section class="hero-section">
+  <div class="hero-content">
+    <h1>Transformações <span class="text-gradient">Reais</span></h1>
+    <p>Conheça as histórias de sucesso das nossas alunas</p>
+  </div>
+</section>
+
+<section class="transformacoes-section">
+  <div class="container">
+    <div class="transformacoes-grid">
+      
+      <!-- Card especial com duas imagens -->
+      <div class="transformacao-card card-duplo">
+        <div class="card-image dupla">
+          <img src="assets/capas/Antes_depois.jpeg" alt="Transformação Cristiane - Antes">
+          <img src="assets/capas/Antes_depois_1.jpeg" alt="Transformação Cristiane - Depois">
+          <div class="tempo-badge">-32kg em 1 ano</div>
+        </div>
+        <div class="card-content">
+          <h3>Cristiane</h3>
+          <span class="programa-badge">RitBox + Musculação</span>
+          <p class="depoimento">"Recomeçar é uma escolha, não desistir é uma decisão. Na minha jornada de perda de peso, cada passo e cada dia exigiram foco e determinação. Mesmo quando o progresso parecia lento e eu achava que não chegaria a lugar nenhum, segui firme. Cair faz parte, mas levantar é uma opção que só depende de nós. Eu caí muitas vezes até conseguir virar a chave. A chegada da minha neta foi minha maior motivação — percebi que era hora de mudar e viver da melhor forma por ela e pelas pessoas que amo, que sempre estiveram ao meu lado nos momentos mais difíceis. Foi aí que encontrei o RitBox e a musculação, que hoje são parte essencial da minha vida. Meninas, não percam tempo: FAÇAM! Completei 1 ano de processo, eliminei 32kg e continuo em busca de melhorar a cada dia!"</p>
+        </div>
+      </div>
+
+      <!-- Cards normais -->
+      <div *ngFor="let item of transformacoes" class="transformacao-card">
+        <div class="card-image">
+          <img [src]="item.imagem" [alt]="'Transformação ' + item.nome">
+          <div class="tempo-badge">{{ item.tempo }}</div>
+        </div>
+        <div class="card-content">
+          <h3>{{ item.nome }}</h3>
+          <span class="programa-badge">{{ item.programa }}</span>
+          <p class="depoimento">"{{ item.depoimento }}"</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="cta-section">
+      <h2>Quer ser a próxima transformação?</h2>
+      <p>Comece agora sua jornada de transformação com a GabisFit!</p>
+      <button class="btn-cta" (click)="irParaPlanos()">Começar Agora 🚀</button>
+    </div>
+  </div>
+</section>

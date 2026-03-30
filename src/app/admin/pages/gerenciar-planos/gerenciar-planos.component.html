@@ -1,0 +1,88 @@
+<div class="admin-container">
+  <header class="admin-header">
+    <a routerLink="/admin/dashboard" class="btn-voltar">← Voltar</a>
+    <h1>Gerenciar Planos</h1>
+    <button class="btn-novo" (click)="abrirModal()">+ Novo Plano</button>
+  </header>
+
+  <div class="loading" *ngIf="loading">
+    <div class="spinner"></div>
+  </div>
+
+  <div class="planos-table" *ngIf="!loading">
+    <table>
+      <thead>
+        <tr>
+          <th>Nome</th>
+          <th>Dias</th>
+          <th>Preço</th>
+          <th>Promocional</th>
+          <th>Destaque</th>
+          <th>Status</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let plano of planos" [class.inativo]="!plano.ativo">
+          <td>{{ plano.nome }}</td>
+          <td>{{ plano.dias }}</td>
+          <td>R$ {{ formatarPreco(plano.preco) }}</td>
+          <td>{{ plano.preco_promocional ? 'R$ ' + formatarPreco(plano.preco_promocional) : '-' }}</td>
+          <td><span class="badge" [class.sim]="plano.destaque">{{ plano.destaque ? 'Sim' : 'Não' }}</span></td>
+          <td><span class="status" [class.ativo]="plano.ativo">{{ plano.ativo ? 'Ativo' : 'Inativo' }}</span></td>
+          <td class="acoes">
+            <button class="btn-edit" (click)="abrirModal(plano)">✏️</button>
+            <button class="btn-toggle" (click)="toggleAtivo(plano)">{{ plano.ativo ? '🔴' : '🟢' }}</button>
+            <button class="btn-delete" (click)="excluir(plano)">🗑️</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal-overlay" *ngIf="showModal" (click)="fecharModal()">
+    <div class="modal" (click)="$event.stopPropagation()">
+      <h2>{{ editando ? 'Editar Plano' : 'Novo Plano' }}</h2>
+      
+      <div class="form-group">
+        <label>Nome</label>
+        <input type="text" [(ngModel)]="planoForm.nome" placeholder="Ex: Mensal">
+      </div>
+
+      <div class="form-group">
+        <label>Descrição</label>
+        <input type="text" [(ngModel)]="planoForm.descricao" placeholder="Ex: Acesso completo por 30 dias">
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Dias de Acesso</label>
+          <input type="number" [(ngModel)]="planoForm.dias" min="1">
+        </div>
+        <div class="form-group">
+          <label>Preço (R$)</label>
+          <input type="text" [(ngModel)]="planoForm.preco" placeholder="49.90">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Preço Promocional (R$)</label>
+          <input type="text" [(ngModel)]="planoForm.preco_promocional" placeholder="Deixe vazio se não houver">
+        </div>
+        <div class="form-group checkbox-group">
+          <label>
+            <input type="checkbox" [checked]="planoForm.destaque" (change)="planoForm.destaque = $any($event.target).checked ? 1 : 0">
+            Plano em Destaque
+          </label>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn-cancelar" (click)="fecharModal()">Cancelar</button>
+        <button class="btn-salvar" (click)="salvar()">Salvar</button>
+      </div>
+    </div>
+  </div>
+</div>

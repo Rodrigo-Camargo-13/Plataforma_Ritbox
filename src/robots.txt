@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /admin/
+Disallow: /hub/
+Disallow: /dashboard/
+
+Sitemap: https://gabisfit.com.br/sitemap.xml

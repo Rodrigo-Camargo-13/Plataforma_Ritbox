@@ -1,0 +1,63 @@
+<div class="redefinir-container">
+  <div class="redefinir-card">
+    <div class="logo">
+      <span class="logo-text">GabisFit</span>
+    </div>
+
+    <div *ngIf="!senhaAlterada">
+      <h1>Redefinir Senha</h1>
+      <p class="subtitle">Digite sua nova senha</p>
+
+      <div *ngIf="errorMessage" class="error-message">
+        {{ errorMessage }}
+      </div>
+
+      <form (ngSubmit)="onSubmit()" *ngIf="token">
+        <div class="form-group">
+          <label for="novaSenha">Nova Senha</label>
+          <input 
+            type="password" 
+            id="novaSenha" 
+            [(ngModel)]="novaSenha" 
+            name="novaSenha"
+            placeholder="Mínimo 6 caracteres"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="confirmarSenha">Confirmar Senha</label>
+          <input 
+            type="password" 
+            id="confirmarSenha" 
+            [(ngModel)]="confirmarSenha" 
+            name="confirmarSenha"
+            placeholder="Repita a senha"
+            required
+          >
+        </div>
+
+        <button type="submit" class="btn-submit" [disabled]="isLoading">
+          <span *ngIf="!isLoading">Redefinir Senha</span>
+          <span *ngIf="isLoading">Processando...</span>
+        </button>
+      </form>
+
+      <div *ngIf="!token" class="token-invalido">
+        <p>Link inválido ou expirado.</p>
+        <a routerLink="/recuperacao-senha">Solicitar novo link</a>
+      </div>
+    </div>
+
+    <div *ngIf="senhaAlterada" class="sucesso">
+      <div class="icone-sucesso">✓</div>
+      <h2>Senha Alterada!</h2>
+      <p>{{ successMessage }}</p>
+      <button class="btn-login" (click)="goToLogin()">Fazer Login</button>
+    </div>
+
+    <div class="voltar">
+      <a routerLink="/login">← Voltar ao Login</a>
+    </div>
+  </div>
+</div>

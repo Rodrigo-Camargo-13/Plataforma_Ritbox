@@ -1,0 +1,76 @@
+<header class="header">
+  <div class="header-content">
+    <div class="logo" routerLink="/"><span class="logo-text">GabisFit</span></div>
+    <nav class="nav">
+      <a routerLink="/hub">Meus Cursos</a>
+      <a routerLink="/dashboard">Dashboard</a>
+      <a routerLink="/planos">Planos</a>
+    </nav>
+    <button class="btn-logout" (click)="logout()">Sair</button>
+    <button class="menu-toggle" (click)="toggleMenu()">{{ menuAberto ? '✕' : '☰' }}</button>
+  </div>
+  <nav class="mobile-menu" [class.open]="menuAberto">
+    <a routerLink="/hub" (click)="menuAberto = false">Meus Cursos</a>
+    <a routerLink="/dashboard" (click)="menuAberto = false">Dashboard</a>
+    <a routerLink="/planos" (click)="menuAberto = false">Planos</a>
+    <a (click)="logout()" class="mobile-logout">Sair</a>
+  </nav>
+</header>
+
+<div class="video-modal" *ngIf="videoAberto">
+  <div class="video-modal-header">
+    <h3>{{ videoTitulo }}</h3>
+    <button class="btn-fechar" (click)="fecharVideo()">✕</button>
+  </div>
+  <div class="video-modal-body">
+    <iframe *ngIf="videoUrl" [src]="videoUrl" frameborder="0" allowfullscreen></iframe>
+  </div>
+</div>
+
+<section class="modulo-section">
+  <div class="container">
+    <button class="btn-voltar" (click)="irParaHub()">← Voltar aos Meus Cursos</button>
+    <div class="modulo-header">
+      <span class="modulo-icon">🎯</span>
+      <h1>Campanha</h1>
+      <p>Lives e conteúdos especiais para você</p>
+    </div>
+
+    <div class="loading" *ngIf="loading">
+      <div class="spinner"></div>
+      <p>Carregando...</p>
+    </div>
+
+    <div class="aulas-grid" *ngIf="!loading && aulas.length > 0">
+      <div *ngFor="let aula of aulas" class="aula-card" (click)="abrirVideo(aula)">
+        <div class="aula-live-badge" *ngIf="aula.data_aula">
+          <span class="pulse"></span>
+          <span>LIVE</span>
+        </div>
+        <div class="aula-content">
+          <h3>{{ aula.titulo }}</h3>
+          <p *ngIf="aula.descricao">{{ aula.descricao }}</p>
+          <div class="aula-meta">
+            <span *ngIf="aula.data_aula" class="dia-badge">{{ getDiaSemana(aula.data_aula) }}</span>
+            <span *ngIf="aula.data_aula" class="data-badge">📅 {{ formatarData(aula.data_aula) }}</span>
+          </div>
+          <div class="aula-info">
+            <span *ngIf="aula.duracao">⏱️ {{ aula.duracao }}</span>
+            <span *ngIf="aula.calorias">🔥 {{ aula.calorias }}</span>
+          </div>
+        </div>
+        <div class="aula-play">
+          <div class="play-icon">▶</div>
+          <span>Assistir</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="sem-aulas" *ngIf="!loading && aulas.length === 0">
+      <span>❓❓</span>
+      <h3>Em breve!</h3>
+      <p>Novos conteúdos de campanha serão disponibilizados em breve.</p>
+      <button class="btn-voltar-hub" (click)="irParaHub()">Voltar aos Meus Cursos</button>
+    </div>
+  </div>
+</section>
